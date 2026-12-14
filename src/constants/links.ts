@@ -7,9 +7,9 @@ export const routes = {
   about: "/about",
   terms: "/legal/terms-of-use",
   privacy: "/legal/privacy-policy",
-  signIn: "/sign-in",
-  signUp: "/sign-up",
 } as const;
+
+const appUrl = "https://app.bigcapital.app";
 
 export const githubRepository = "bigcapitalhq/bigcapital";
 
@@ -20,6 +20,8 @@ export const socialLinks = {
 } as const;
 
 export const externalLinks = {
+  signIn: `${appUrl}/auth/login`,
+  signUp: `${appUrl}/auth/register`,
   docs: "https://docs.bigcapital.app",
   apiReference: "https://docs.bigcapital.app/api-reference/introduction",
   dockerDeployment: "https://docs.bigcapital.app/deployment/docker",

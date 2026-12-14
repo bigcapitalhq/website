@@ -54,6 +54,6 @@ Bigcapital Cloud gives you access to your financial data from anywhere, automati
 
 ## Getting started with Bigcapital
 
-**Bigcapital Cloud** is the easiest way to run Bigcapital. [Sign up](/sign-up) and get the early adopter plan for unlimited users and full feature access.
+**Bigcapital Cloud** is the easiest way to run Bigcapital. [Sign up](https://app.bigcapital.app/auth/register) and get the early adopter plan for unlimited users and full feature access.
 
 You can also install and self-host Bigcapital yourself since it is [open source](https://github.com/bigcapitalhq/bigcapital). With 2,100+ GitHub stars, you can find the [instructions](https://docs.bigcapital.app/deployment/docker) for self-hosting Bigcapital.

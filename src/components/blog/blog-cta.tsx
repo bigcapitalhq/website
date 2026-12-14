@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { blogContent } from "@/constants/blog";
 
 export function BlogCta() {
@@ -28,13 +27,12 @@ export function BlogCta() {
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Link
+          <a
             href={cta.ctas.primary.href}
-            prefetch={false}
             className="inline-flex h-11 w-full items-center justify-center rounded-full bg-white px-7 text-base font-normal text-background transition-colors hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
           >
             {cta.ctas.primary.label}
-          </Link>
+          </a>
 
           <a
             href={cta.ctas.secondary.href}

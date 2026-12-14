@@ -10,7 +10,6 @@ import {
   mainNavigation,
   navigationLabels,
 } from "@/constants/navigation";
-import { bigcapitalCloudPopover } from "@/constants/popover";
 import { getGitHubStars } from "@/lib/github";
 
 /*
@@ -41,12 +40,10 @@ export async function Header() {
           />
           <AccountAction
             action={accountActions.signIn}
-            popover={bigcapitalCloudPopover}
             className="rounded-full px-3.5 py-1.5 text-base font-normal text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           />
           <AccountAction
             action={accountActions.signUp}
-            popover={bigcapitalCloudPopover}
             className="rounded-full bg-white px-3.5 py-1.5 text-base font-normal text-background transition-colors hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           />
         </div>

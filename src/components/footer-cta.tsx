@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { homeContent } from "@/constants/home";
 
@@ -18,13 +17,12 @@ export function FooterCta() {
           {footerCta.title}
         </h2>
 
-        <Link
+        <a
           href={footerCta.cta.href}
-          prefetch={false}
           className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-full bg-white px-7 text-base font-normal text-background transition-colors hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
         >
           {footerCta.cta.label}
-        </Link>
+        </a>
       </ScrollReveal>
     </section>
   );
