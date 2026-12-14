@@ -29,6 +29,6 @@ This is why accounting software is still one of the oldest and most popular type
 
 ## Get started
 
-**Bigcapital Cloud** is the easiest way to run Bigcapital. [Sign up](/sign-up) and share your feedback with us through our [community](https://community.bigcapital.app).
+**Bigcapital Cloud** is the easiest way to run Bigcapital. [Sign up](https://app.bigcapital.app/auth/register) and share your feedback with us through our [community](https://community.bigcapital.app).
 
 You can also [install](https://docs.bigcapital.app/deployment/docker) and self-host Bigcapital Community Edition yourself since it is open source. With [2,300+ GitHub stars](https://github.com/bigcapitalhq/bigcapital), you can find the instructions for self-hosting Bigcapital.

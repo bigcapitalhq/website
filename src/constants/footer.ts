@@ -1,16 +1,9 @@
 import { externalLinks, routes, socialLinks } from "@/constants/links";
 import { accountActions } from "@/constants/navigation";
-import {
-  bigcapitalCloudPopover,
-  type PopoverContent,
-} from "@/constants/popover";
 
 export type FooterLink = {
   label: string;
   href: string;
-  badge?: string;
-  disabled?: boolean;
-  popover?: PopoverContent;
 };
 
 export type FooterGroup = {
@@ -26,13 +19,7 @@ export const footerContent = {
       title: "Product",
       links: [
         { label: "Self-Hosted", href: externalLinks.dockerDeployment },
-        {
-          label: "Bigcapital Cloud",
-          href: routes.signUp,
-          badge: "Soon",
-          disabled: true,
-          popover: bigcapitalCloudPopover,
-        },
+        { label: "Bigcapital Cloud", href: externalLinks.signUp },
       ],
     },
     {
@@ -58,16 +45,8 @@ export const footerContent = {
       links: [
         { label: "About", href: routes.about },
         { label: "Contact", href: externalLinks.discord },
-        {
-          label: "Sign In",
-          href: accountActions.signIn.href,
-          disabled: accountActions.signIn.disabled,
-        },
-        {
-          label: "Sign Up",
-          href: accountActions.signUp.href,
-          disabled: accountActions.signUp.disabled,
-        },
+        accountActions.signIn,
+        accountActions.signUp,
       ],
     },
     {

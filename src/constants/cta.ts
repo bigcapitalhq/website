@@ -1,4 +1,4 @@
-import { externalLinks, routes } from "@/constants/links";
+import { externalLinks } from "@/constants/links";
 
 export type CtaLink = {
   label: string;
@@ -8,7 +8,8 @@ export type CtaLink = {
 
 export const primaryCta = {
   label: "Start Bookkeeping",
-  href: routes.signUp,
+  href: externalLinks.signUp,
+  external: true,
 } as const satisfies CtaLink;
 
 export const selfHostedCta = {

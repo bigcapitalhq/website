@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { homeContent } from "@/constants/home";
 
 const { intro } = homeContent;
@@ -24,13 +23,12 @@ export function Intro() {
         </div>
 
         <div className="mt-5 flex w-full flex-col items-start justify-start gap-3 sm:w-auto sm:flex-row">
-          <Link
+          <a
             href={intro.ctas.primary.href}
-            prefetch={false}
             className="inline-flex h-11 w-full items-center justify-center rounded-full bg-white px-7 text-base font-normal text-background transition-colors hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
           >
             {intro.ctas.primary.label}
-          </Link>
+          </a>
 
           <a
             href={intro.ctas.secondary.href}
