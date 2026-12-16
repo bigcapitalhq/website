@@ -12,10 +12,6 @@ import {
 } from "@/constants/navigation";
 import { getGitHubStars } from "@/lib/github";
 
-/*
- * The product and company routes are not implemented in this app yet, so only
- * the content routes that exist opt into prefetching.
- */
 export async function Header() {
   const githubStars = await getGitHubStars();
 

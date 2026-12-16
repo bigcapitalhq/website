@@ -15,6 +15,11 @@ const staticRoutes = [
     priority: 1,
   },
   {
+    path: routes.pricing,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  },
+  {
     path: routes.terms,
     changeFrequency: "yearly" as const,
     priority: 0.3,
