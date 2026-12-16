@@ -55,7 +55,7 @@ export function FeatureComparison({
       </thead>
       {groups.map(({ title, features }) => (
         <tbody key={title}>
-          <tr className="border-y border-white/10 max-[28rem]:block">
+          <tr className="border-t border-white/10 max-[28rem]:block">
             <th
               scope="rowgroup"
               colSpan={columnCount}
