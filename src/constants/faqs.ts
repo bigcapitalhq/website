@@ -66,6 +66,6 @@ export const faqs = [
   {
     question: "Is Bigcapital free?",
     answer:
-      "Self-hosting Bigcapital is free under the AGPL-3.0 license. You can also use the managed cloud version if you would rather not run your own infrastructure.",
+      "Yes. You can try every feature on the free Cloud plan or self-host the Community edition for free under the AGPL-3.0 license. Enterprise features on your own server require a paid license.",
   },
 ] as const satisfies readonly FaqEntry[];

@@ -18,6 +18,7 @@ export const footerContent = {
     {
       title: "Product",
       links: [
+        { label: "Pricing", href: routes.pricing },
         { label: "Self-Hosted", href: externalLinks.dockerDeployment },
         { label: "Bigcapital Cloud", href: externalLinks.signUp },
       ],

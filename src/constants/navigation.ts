@@ -10,6 +10,7 @@ export type HeaderNavItem = NavItem & {
 };
 
 export const mainNavigation = [
+  { label: "Pricing", href: routes.pricing, prefetch: true },
   { label: "Blog", href: routes.blog, prefetch: true },
   { label: "Updates", href: routes.updates, prefetch: true },
 ] as const satisfies readonly HeaderNavItem[];
