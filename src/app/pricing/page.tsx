@@ -160,7 +160,7 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
       </div>
       <div className="pt-6 pb-8 text-sm">
         {includes ? <p className="mb-3 text-white/65">{includes}</p> : null}
-        <ul className="space-y-3">
+        <ul className="space-y-3 text-[15px] leading-5">
           {features.map(({ label, icon }) => (
             <li key={label} className="flex items-start gap-2.5">
               <PricingIcon name={icon} className="mt-0.5 size-4 shrink-0" />

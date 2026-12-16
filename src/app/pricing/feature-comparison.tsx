@@ -71,7 +71,7 @@ export function FeatureComparison({
             >
               <th
                 scope="row"
-                className="col-span-full font-normal max-[28rem]:text-white min-[28rem]:py-3.5 min-[28rem]:pr-2 min-[28rem]:text-left"
+                className="col-span-full text-[15px] leading-5 font-normal max-[28rem]:text-white min-[28rem]:py-3.5 min-[28rem]:pr-2 min-[28rem]:text-left"
               >
                 {label}
               </th>
