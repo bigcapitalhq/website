@@ -16,7 +16,7 @@ function PlanValue({ value }: { value: ComparisonValue }) {
   return value ? (
     <>
       <span className="sr-only">{labels.included}</span>
-      <PricingIcon name="check" className="mx-auto size-4" />
+      <PricingIcon name="check" className="mx-auto size-5" />
     </>
   ) : (
     <>
