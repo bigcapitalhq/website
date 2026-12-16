@@ -33,7 +33,7 @@ export default function PricingPage() {
       className="group flex-1 container-px border-b border-white/10 py-12 focus:outline-none md:px-6 md:py-20 lg:px-8 lg:py-24"
     >
       <div className="mb-10 flex flex-col items-start gap-7 sm:flex-row sm:items-end sm:justify-between sm:gap-4 lg:mb-16">
-        <h1 className="text-[clamp(26px,8.3vw,40px)] leading-[1.05] font-medium tracking-[-0.06em] text-white sm:text-[clamp(35px,5.2vw,64px)]">
+        <h1 className="text-[clamp(26px,8.3vw,40px)] leading-[1.05] font-medium tracking-[-0.06em] text-white sm:text-[max(35px,5.2vw)] lg:text-[58px] lg:leading-[54px]">
           {pricingContent.title[0]}
           <br />
           {pricingContent.title[1]}
@@ -150,7 +150,7 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
 
   return (
     <article
-      className={`grid grid-rows-[auto_1fr_auto] p-6 sm:row-span-3 sm:grid-rows-subgrid sm:px-4 md:px-5 lg:p-8 ${highlighted ? "bg-white/[0.035]" : ""}`}
+      className={`grid grid-rows-[auto_1fr_auto] p-6 sm:row-span-3 sm:grid-rows-subgrid sm:px-4 md:px-5 lg:p-8 ${highlighted ? "bg-white/[0.015]" : ""}`}
     >
       <div className="border-b border-white/10 pb-6">
         <PlanPrice plan={plan} />
@@ -173,7 +173,7 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
         href={cta.href}
         target={cta.external ? "_blank" : undefined}
         rel={cta.external ? "noopener noreferrer" : undefined}
-        className={`inline-flex min-h-10 items-center justify-center justify-self-start rounded-full px-5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+        className={`inline-flex min-h-10 min-w-[140px] items-center justify-center justify-self-start rounded-full px-5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
           highlighted
             ? "bg-white text-background hover:bg-white/85"
             : "border border-white/15 bg-white/[0.03] text-white hover:bg-white/[0.08]"

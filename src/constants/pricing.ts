@@ -255,9 +255,7 @@ export const pricingContent = {
 
 export const comparisonContent = {
   title: "Compare plans",
-  search: "Search features",
-  placeholder: "Search",
-  empty: "No matching features. Try another search.",
+  features: "Features",
   included,
   excluded: "Not included",
 } as const;
