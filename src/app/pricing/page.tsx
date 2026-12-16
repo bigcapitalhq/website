@@ -134,7 +134,7 @@ function PlanPrice({ plan }: { plan: PricingPlan }) {
           </span>
         ) : null}
       </div>
-      <p className={priceClass}>
+      <p className={`${priceClass} tabular-nums`}>
         ${monthlyPrice}
         <span className="font-mono text-sm font-normal tracking-normal text-white/65">
           {pricingContent.monthlySuffix}
