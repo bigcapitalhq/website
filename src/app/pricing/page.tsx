@@ -33,7 +33,7 @@ export default function PricingPage() {
       className="group flex-1 container-px border-b border-white/10 py-12 focus:outline-none md:px-6 md:py-20 lg:px-8 lg:py-24"
     >
       <div className="mb-10 flex flex-col items-start gap-7 sm:flex-row sm:items-end sm:justify-between sm:gap-4 lg:mb-16">
-        <h1 className="text-[clamp(26px,8.3vw,40px)] leading-[1.05] font-medium tracking-[-0.06em] text-white sm:text-[max(35px,5.2vw)] lg:text-[58px] lg:leading-[54px]">
+        <h1 className="text-[clamp(26px,8.3vw,40px)] leading-[1.05] font-medium tracking-[-0.06em] text-white/50 sm:text-[max(35px,5.2vw)] lg:text-[58px] lg:leading-[54px]">
           {pricingContent.title[0]}
           <br />
           {pricingContent.title[1]}
