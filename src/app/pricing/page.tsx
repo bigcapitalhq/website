@@ -64,7 +64,7 @@ export default function PricingPage() {
         <div key={id} className={visibility}>
           <section
             aria-label={content.label}
-            className="grid divide-y divide-white/10 rounded-xs border border-white/10 sm:grid-cols-2 sm:divide-x sm:divide-y-0"
+            className="grid divide-y divide-white/10 rounded-xs border border-white/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0"
           >
             {content.plans.map((plan) => (
               <PlanCard key={plan.name} plan={plan} />
@@ -81,31 +81,51 @@ export default function PricingPage() {
   );
 }
 
+function PlanPrice({ plan }: { plan: PricingPlan }) {
+  const { name, badge, monthlyPrice } = plan;
+  const labelClass = "text-sm font-medium text-white";
+  const priceClass =
+    "mt-4 flex items-baseline gap-2 text-[34px] leading-none font-medium tracking-[-0.06em] text-white sm:text-[40px] md:text-[46px] lg:text-[56px]";
+
+  if (monthlyPrice === null) {
+    return (
+      <>
+        <p className={labelClass}>{pricingContent.customLabel}</p>
+        <h2 className={priceClass}>{name}</h2>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <div className="flex items-center gap-2">
+        <h2 className={labelClass}>{name}</h2>
+        {badge ? (
+          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] leading-4 font-medium">
+            {badge}
+          </span>
+        ) : null}
+      </div>
+      <p className={priceClass}>
+        ${monthlyPrice}
+        <span className="font-mono text-sm font-normal tracking-normal text-white/65">
+          {pricingContent.monthlySuffix}
+        </span>
+      </p>
+    </>
+  );
+}
+
 function PlanCard({ plan }: { plan: PricingPlan }) {
-  const { name, badge, monthlyPrice, description, includes, features, cta } = plan;
-  const paid = monthlyPrice > 0;
+  const { monthlyPrice, description, includes, features, cta } = plan;
+  const highlighted = monthlyPrice !== null && monthlyPrice > 0;
 
   return (
     <article
-      className={`grid grid-rows-[auto_1fr_auto] p-6 sm:row-span-3 sm:grid-rows-subgrid lg:p-8 ${paid ? "bg-white/[0.035]" : ""}`}
+      className={`grid grid-rows-[auto_1fr_auto] p-6 sm:row-span-3 sm:grid-rows-subgrid sm:px-4 md:px-5 lg:p-8 ${highlighted ? "bg-white/[0.035]" : ""}`}
     >
       <div className="border-b border-white/10 pb-6">
-        <div className="flex items-center gap-2">
-          <h2 className="text-sm font-medium text-white">{name}</h2>
-          {badge ? (
-            <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] leading-4 font-medium">
-              {badge}
-            </span>
-          ) : null}
-        </div>
-        <p className="mt-4 flex items-baseline gap-2">
-          <span className="text-[34px] leading-none font-medium tracking-[-0.06em] text-white sm:text-[46px] lg:text-[56px]">
-            ${monthlyPrice}
-          </span>
-          <span className="font-mono text-sm text-white/65">
-            {pricingContent.monthlySuffix}
-          </span>
-        </p>
+        <PlanPrice plan={plan} />
         <p className="mt-5 max-w-[34ch] text-base leading-6 text-pretty text-white/70">
           {description}
         </p>
@@ -126,7 +146,7 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
         target={cta.external ? "_blank" : undefined}
         rel={cta.external ? "noopener noreferrer" : undefined}
         className={`inline-flex min-h-10 items-center justify-center justify-self-start rounded-full px-5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-          paid
+          highlighted
             ? "bg-white text-background hover:bg-white/85"
             : "border border-white/15 bg-white/[0.03] text-white hover:bg-white/[0.08]"
         }`}

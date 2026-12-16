@@ -13,8 +13,11 @@ export type ComparisonGroup = {
   title: string;
   features: readonly {
     label: string;
-    free: ComparisonValue;
-    paid: ComparisonValue;
+    values: readonly [
+      free: ComparisonValue,
+      paid: ComparisonValue,
+      custom: ComparisonValue,
+    ];
   }[];
 };
 
@@ -22,7 +25,7 @@ export type PricingPlan = {
   name: string;
   badge?: string;
   description: string;
-  monthlyPrice: number;
+  monthlyPrice: number | null;
   includes?: string;
   features: readonly Feature[];
   cta: CtaLink;
@@ -31,6 +34,7 @@ export type PricingPlan = {
 const invoiceLimit = 15;
 const included = "Included";
 const unlimited = "Unlimited";
+const cloudUsage = [included, unlimited, unlimited] as const;
 const cloudHosting = { icon: "cloud", label: "Hosted by Bigcapital" } as const;
 const invoicesAndBills = { icon: "invoice", label: "Invoices and bills" } as const;
 
@@ -53,8 +57,45 @@ const enterpriseFeatures: readonly Feature[] = [
   { icon: "sso", label: "SAML SSO" },
 ];
 
-function includedInBoth({ label }: Feature) {
-  return { label, free: true, paid: true };
+const customServices: readonly Feature[] = [
+  { icon: "transactions", label: "Data migration" },
+  { icon: "integration", label: "Custom integrations" },
+  { icon: "support", label: "Ongoing support" },
+];
+
+const cloudServices: readonly Feature[] = [
+  { icon: "users", label: "Team onboarding" },
+  ...customServices,
+];
+
+const selfHostedServices: readonly Feature[] = [
+  { icon: "server", label: "Server setup" },
+  ...customServices,
+];
+
+const customPlan = {
+  name: "Custom",
+  monthlyPrice: null,
+  includes: "Ask us about",
+  cta: {
+    label: "Request a quote",
+    href: externalLinks.discord,
+    external: true,
+  },
+} as const;
+
+function includedInAll({ label }: Feature) {
+  return { label, values: [true, true, true] as const };
+}
+
+function serviceComparison(services: readonly Feature[]): ComparisonGroup {
+  return {
+    title: "Custom services",
+    features: services.map(({ label }) => ({
+      label,
+      values: [false, false, "By quote"],
+    })),
+  };
 }
 
 export const pricingContent = {
@@ -66,6 +107,7 @@ export const pricingContent = {
   title: ["Accounting in the cloud", "or on your server"],
   hostingLabel: "Hosting",
   monthlySuffix: "/mo.",
+  customLabel: "For larger teams",
   cloud: {
     label: "Cloud",
     plans: [
@@ -96,23 +138,32 @@ export const pricingContent = {
         ],
         cta: { label: "Choose Go", href: externalLinks.signUp },
       },
+      {
+        ...customPlan,
+        description: "All Go features, with optional setup and support for your team.",
+        features: cloudServices,
+      },
     ] satisfies PricingPlan[],
     comparison: [
       {
         title: "Cloud usage",
         features: [
-          { label: invoicesAndBills.label, free: invoiceLimit, paid: unlimited },
-          { label: "Transactions", free: included, paid: unlimited },
-          { label: "Users", free: included, paid: unlimited },
-          { label: "Organizations", free: included, paid: unlimited },
-          includedInBoth(cloudHosting),
+          {
+            label: invoicesAndBills.label,
+            values: [invoiceLimit, unlimited, unlimited],
+          },
+          { label: "Transactions", values: cloudUsage },
+          { label: "Users", values: cloudUsage },
+          { label: "Organizations", values: cloudUsage },
+          includedInAll(cloudHosting),
         ],
       },
-      { title: "Accounting", features: accountingFeatures.map(includedInBoth) },
+      { title: "Accounting", features: accountingFeatures.map(includedInAll) },
       {
         title: "Advanced features",
-        features: enterpriseFeatures.map(includedInBoth),
+        features: enterpriseFeatures.map(includedInAll),
       },
+      serviceComparison(cloudServices),
     ] satisfies ComparisonGroup[],
   },
   selfHosted: {
@@ -143,20 +194,25 @@ export const pricingContent = {
           external: true,
         },
       },
+      {
+        ...customPlan,
+        description: "All Enterprise features, with optional help setting up your server.",
+        features: selfHostedServices,
+      },
     ] satisfies PricingPlan[],
     comparison: [
       {
         title: "Enterprise features",
         features: enterpriseFeatures.map(({ label }) => ({
           label,
-          free: false,
-          paid: true,
+          values: [false, true, true],
         })),
       },
       {
         title: "Self-hosted accounting",
-        features: communityFeatures.map(includedInBoth),
+        features: communityFeatures.map(includedInAll),
       },
+      serviceComparison(selfHostedServices),
     ] satisfies ComparisonGroup[],
   },
   faqTitle: "Frequently asked questions",
@@ -179,6 +235,11 @@ export const pricingContent = {
       question: "Do I need a license to self-host Bigcapital?",
       answer:
         "The Community edition is free to run on your server. You only need a paid license for Enterprise features such as budgeting, recurring journals, and SAML SSO.",
+    },
+    {
+      question: "How do I get a quote for a Custom plan?",
+      answer:
+        "Select “Request a quote” to reach us on Discord. Tell us whether you plan to use Bigcapital Cloud or your own server and which services you need.",
     },
   ],
 } as const;

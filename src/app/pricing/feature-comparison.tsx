@@ -34,6 +34,7 @@ export function FeatureComparison({
   groups,
 }: FeatureComparisonProps) {
   const [query, setQuery] = useState("");
+  const columnCount = planNames.length + 1;
   const search = query.trim().toLowerCase();
   const visibleGroups = groups
     .map((group) => ({
@@ -45,15 +46,18 @@ export function FeatureComparison({
     .filter((group) => group.features.length);
 
   return (
-    <table className="mt-16 w-full table-fixed border-collapse text-center text-sm text-white/70 lg:mt-24">
+    <table className="mt-16 w-full table-fixed border-collapse text-center text-sm text-white/70 max-[28rem]:block max-[28rem]:[&_tbody]:block lg:mt-24">
       <caption className="sr-only">{labels.title}</caption>
-      <thead className="sticky top-[72px] z-10 bg-background">
-        <tr className="border-b border-white/10">
-          <th scope="col" className="w-[40%] py-4 pr-2 text-left font-normal">
-            <label className="flex max-w-xs items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.02] px-2.5 focus-within:border-white/65 sm:gap-2 sm:px-3">
+      <thead className="sticky top-[72px] z-10 bg-background max-[28rem]:block">
+        <tr className="border-b border-white/10 max-[28rem]:grid max-[28rem]:grid-cols-3 max-[28rem]:pb-3">
+          <th
+            scope="col"
+            className="col-span-full py-4 text-left font-normal min-[28rem]:w-[36%] min-[28rem]:pr-2 sm:w-2/5"
+          >
+            <label className="flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.02] px-3 focus-within:border-white/65 min-[28rem]:max-w-xs">
               <PricingIcon
                 name="search"
-                className="hidden size-4 shrink-0 text-white/55 min-[380px]:block"
+                className="size-4 shrink-0 text-white/55"
               />
               <input
                 type="search"
@@ -78,34 +82,39 @@ export function FeatureComparison({
       </thead>
       {visibleGroups.map(({ title, features }) => (
         <tbody key={title}>
-          <tr className="border-y border-white/10">
+          <tr className="border-y border-white/10 max-[28rem]:block">
             <th
               scope="rowgroup"
-              colSpan={3}
-              className="py-5 text-left text-lg font-medium tracking-tight text-white sm:text-xl"
+              colSpan={columnCount}
+              className="py-5 text-left text-lg font-medium tracking-tight text-white max-[28rem]:block sm:text-xl"
             >
               {title}
             </th>
           </tr>
-          {features.map(({ label, free, paid }) => (
-            <tr key={label} className="hover:bg-white/[0.03]">
-              <th scope="row" className="py-3.5 pr-2 text-left font-normal">
+          {features.map(({ label, values }) => (
+            <tr
+              key={label}
+              className="hover:bg-white/[0.03] max-[28rem]:grid max-[28rem]:grid-cols-3 max-[28rem]:gap-y-2 max-[28rem]:border-b max-[28rem]:border-white/5 max-[28rem]:py-3.5"
+            >
+              <th
+                scope="row"
+                className="col-span-full font-normal max-[28rem]:text-white min-[28rem]:py-3.5 min-[28rem]:pr-2 min-[28rem]:text-left"
+              >
                 {label}
               </th>
-              <td>
-                <PlanValue value={free} />
-              </td>
-              <td>
-                <PlanValue value={paid} />
-              </td>
+              {values.map((value, index) => (
+                <td key={planNames[index]} className="max-[28rem]:self-center">
+                  <PlanValue value={value} />
+                </td>
+              ))}
             </tr>
           ))}
         </tbody>
       ))}
       {!visibleGroups.length ? (
         <tbody>
-          <tr>
-            <td colSpan={3} className="py-10">
+          <tr className="max-[28rem]:block">
+            <td colSpan={columnCount} className="py-10 max-[28rem]:block">
               <span role="status">{labels.empty}</span>
             </td>
           </tr>
