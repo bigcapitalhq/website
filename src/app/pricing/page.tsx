@@ -113,7 +113,7 @@ function PlanPrice({ plan }: { plan: PricingPlan }) {
   const { name, badge, monthlyPrice } = plan;
   const labelClass = "text-sm font-medium text-white";
   const priceClass =
-    "mt-4 flex items-baseline gap-2 text-[34px] leading-none font-medium tracking-[-0.06em] text-white sm:text-[40px] md:text-[46px] lg:text-[56px]";
+    "mt-4 flex items-baseline gap-2 text-[30px] leading-none font-medium tracking-[-0.06em] text-white sm:text-[36px] md:text-[42px] lg:text-[52px]";
 
   if (monthlyPrice === null) {
     return (
