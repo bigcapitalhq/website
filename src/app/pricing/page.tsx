@@ -150,7 +150,7 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
 
   return (
     <article
-      className={`grid grid-rows-[auto_1fr_auto] p-6 sm:row-span-3 sm:grid-rows-subgrid sm:px-4 md:px-5 lg:p-8 ${highlighted ? "bg-white/[0.015]" : ""}`}
+      className={`grid grid-rows-[auto_1fr_auto] p-6 sm:row-span-3 sm:grid-rows-subgrid sm:px-4 md:px-5 lg:p-5 ${highlighted ? "bg-white/[0.015]" : ""}`}
     >
       <div className="border-b border-white/10 pb-6">
         <PlanPrice plan={plan} />
