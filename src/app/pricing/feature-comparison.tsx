@@ -67,7 +67,7 @@ export function FeatureComparison({
           {features.map(({ label, values }) => (
             <tr
               key={label}
-              className="hover:bg-white/[0.03] max-[28rem]:grid max-[28rem]:grid-cols-3 max-[28rem]:gap-y-2 max-[28rem]:border-b max-[28rem]:border-white/5 max-[28rem]:py-3.5"
+              className="max-[28rem]:grid max-[28rem]:grid-cols-3 max-[28rem]:gap-y-2 max-[28rem]:border-b max-[28rem]:border-white/5 max-[28rem]:py-3.5"
             >
               <th
                 scope="row"
