@@ -108,6 +108,15 @@ export const pricingContent = {
   hostingLabel: "Hosting",
   monthlySuffix: "/mo.",
   customLabel: "For larger teams",
+  billing: {
+    priceCommitment: "Plan prices won’t change for the next 12 months.",
+    taxes:
+      "All prices shown are in USD and exclude value-added tax (VAT), goods and services tax (GST), and other applicable taxes. Taxes are calculated based on your billing address and added to your invoice where required by law.",
+    taxLink: {
+      label: "Learn more about taxes",
+      href: externalLinks.vercelTaxes,
+    },
+  },
   cloud: {
     label: "Cloud",
     plans: [

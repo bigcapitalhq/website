@@ -25,6 +25,7 @@ export const externalLinks = {
   docs: "https://docs.bigcapital.app",
   apiReference: "https://docs.bigcapital.app/api-reference/introduction",
   dockerDeployment: "https://docs.bigcapital.app/deployment/docker",
+  vercelTaxes: "https://vercel.com/docs/pricing/taxes",
   github: `https://github.com/${githubRepository}`,
   roadmap: "https://github.com/bigcapitalhq/bigcapital/milestones",
   security: "https://github.com/bigcapitalhq/bigcapital/security",

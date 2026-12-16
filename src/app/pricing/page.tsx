@@ -70,6 +70,13 @@ export default function PricingPage() {
               <PlanCard key={plan.name} plan={plan} />
             ))}
           </section>
+        </div>
+      ))}
+
+      <PricingNotice />
+
+      {hostingOptions.map(({ id, content, visibility }) => (
+        <div key={id} className={visibility}>
           <FeatureComparison
             planNames={content.plans.map((plan) => plan.name)}
             groups={content.comparison}
@@ -78,6 +85,27 @@ export default function PricingPage() {
       ))}
       <PricingFaq />
     </main>
+  );
+}
+
+function PricingNotice() {
+  const { priceCommitment, taxes, taxLink } = pricingContent.billing;
+
+  return (
+    <div className="mx-auto mt-6 max-w-3xl text-center text-[13px] leading-5 text-balance text-white/65">
+      <p className="mb-1 font-medium text-white/90">{priceCommitment}</p>
+      <p>
+        {taxes}{" "}
+        <a
+          href={taxLink.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="whitespace-nowrap text-white/85 underline underline-offset-2 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          {taxLink.label}
+        </a>
+      </p>
+    </div>
   );
 }
 
