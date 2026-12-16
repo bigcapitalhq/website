@@ -2,15 +2,21 @@
 
 import { useState } from "react";
 import { PricingIcon } from "@/components/pricing-icon";
-import { comparisonContent as labels } from "@/constants/pricing";
+import {
+  comparisonContent as labels,
+  type ComparisonGroup,
+  type ComparisonValue,
+} from "@/constants/pricing";
 
 interface FeatureComparisonProps {
   planNames: readonly string[];
-  selfHosted: boolean;
+  groups: readonly ComparisonGroup[];
 }
 
-function Availability({ included }: { included: boolean }) {
-  return included ? (
+function PlanValue({ value }: { value: ComparisonValue }) {
+  if (typeof value !== "boolean") return value;
+
+  return value ? (
     <>
       <span className="sr-only">{labels.included}</span>
       <PricingIcon name="check" className="mx-auto size-4" />
@@ -25,11 +31,11 @@ function Availability({ included }: { included: boolean }) {
 
 export function FeatureComparison({
   planNames,
-  selfHosted,
+  groups,
 }: FeatureComparisonProps) {
   const [query, setQuery] = useState("");
   const search = query.trim().toLowerCase();
-  const groups = labels.groups
+  const visibleGroups = groups
     .map((group) => ({
       ...group,
       features: group.features.filter((feature) =>
@@ -70,7 +76,7 @@ export function FeatureComparison({
           ))}
         </tr>
       </thead>
-      {groups.map(({ title, features, enterprise }) => (
+      {visibleGroups.map(({ title, features }) => (
         <tbody key={title}>
           <tr className="border-y border-white/10">
             <th
@@ -81,25 +87,22 @@ export function FeatureComparison({
               {title}
             </th>
           </tr>
-          {features.map((feature) => {
-            const limit = selfHosted ? undefined : feature.cloudLimit;
-            return (
-              <tr key={feature.label} className="hover:bg-white/[0.03]">
-                <th scope="row" className="py-3.5 pr-2 text-left font-normal">
-                  {feature.label}
-                </th>
-                <td>
-                  {limit ?? <Availability included={!selfHosted || !enterprise} />}
-                </td>
-                <td>
-                  {limit !== undefined ? labels.unlimited : <Availability included />}
-                </td>
-              </tr>
-            );
-          })}
+          {features.map(({ label, free, paid }) => (
+            <tr key={label} className="hover:bg-white/[0.03]">
+              <th scope="row" className="py-3.5 pr-2 text-left font-normal">
+                {label}
+              </th>
+              <td>
+                <PlanValue value={free} />
+              </td>
+              <td>
+                <PlanValue value={paid} />
+              </td>
+            </tr>
+          ))}
         </tbody>
       ))}
-      {!groups.length ? (
+      {!visibleGroups.length ? (
         <tbody>
           <tr>
             <td colSpan={3} className="py-10">

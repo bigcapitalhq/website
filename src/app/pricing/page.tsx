@@ -72,7 +72,7 @@ export default function PricingPage() {
           </section>
           <FeatureComparison
             planNames={content.plans.map((plan) => plan.name)}
-            selfHosted={id === "self-hosted"}
+            groups={content.comparison}
           />
         </div>
       ))}

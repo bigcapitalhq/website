@@ -5,7 +5,17 @@ import { externalLinks } from "@/constants/links";
 type Feature = {
   icon: PricingIconName;
   label: string;
-  cloudLimit?: number;
+};
+
+export type ComparisonValue = string | number | boolean;
+
+export type ComparisonGroup = {
+  title: string;
+  features: readonly {
+    label: string;
+    free: ComparisonValue;
+    paid: ComparisonValue;
+  }[];
 };
 
 export type PricingPlan = {
@@ -19,15 +29,20 @@ export type PricingPlan = {
 };
 
 const invoiceLimit = 15;
+const included = "Included";
+const unlimited = "Unlimited";
+const cloudHosting = { icon: "cloud", label: "Hosted by Bigcapital" } as const;
+const invoicesAndBills = { icon: "invoice", label: "Invoices and bills" } as const;
 
 const accountingFeatures: readonly Feature[] = [
-  { icon: "invoice", label: "Invoices and bills", cloudLimit: invoiceLimit },
   { icon: "transactions", label: "Expense tracking" },
   { icon: "inventory", label: "Inventory tracking" },
   { icon: "chart", label: "Financial reports" },
   { icon: "building", label: "Bank reconciliation" },
   { icon: "budget", label: "Multi-currency accounting" },
 ];
+
+const communityFeatures = [invoicesAndBills, ...accountingFeatures];
 
 const enterpriseFeatures: readonly Feature[] = [
   { icon: "batch", label: "Batch number tracking" },
@@ -37,6 +52,10 @@ const enterpriseFeatures: readonly Feature[] = [
   { icon: "workspace", label: "Workspace" },
   { icon: "sso", label: "SAML SSO" },
 ];
+
+function includedInBoth({ label }: Feature) {
+  return { label, free: true, paid: true };
+}
 
 export const pricingContent = {
   metadata: {
@@ -57,7 +76,7 @@ export const pricingContent = {
         features: [
           { icon: "features", label: "Try every feature" },
           { icon: "invoice", label: `${invoiceLimit} invoices and bills` },
-          { icon: "cloud", label: "Hosted by Bigcapital" },
+          cloudHosting,
           { icon: "inventory", label: "Inventory tracking" },
           { icon: "chart", label: "Financial reports" },
         ],
@@ -65,7 +84,7 @@ export const pricingContent = {
       },
       {
         name: "Go",
-        badge: "Unlimited",
+        badge: unlimited,
         description: "Manage all your businesses for one monthly price.",
         monthlyPrice: 20,
         includes: "All features included",
@@ -73,11 +92,28 @@ export const pricingContent = {
           { icon: "transactions", label: "Unlimited transactions" },
           { icon: "users", label: "Unlimited users" },
           { icon: "building", label: "Unlimited organizations" },
-          { icon: "cloud", label: "Hosted by Bigcapital" },
+          cloudHosting,
         ],
         cta: { label: "Choose Go", href: externalLinks.signUp },
       },
     ] satisfies PricingPlan[],
+    comparison: [
+      {
+        title: "Cloud usage",
+        features: [
+          { label: invoicesAndBills.label, free: invoiceLimit, paid: unlimited },
+          { label: "Transactions", free: included, paid: unlimited },
+          { label: "Users", free: included, paid: unlimited },
+          { label: "Organizations", free: included, paid: unlimited },
+          includedInBoth(cloudHosting),
+        ],
+      },
+      { title: "Accounting", features: accountingFeatures.map(includedInBoth) },
+      {
+        title: "Advanced features",
+        features: enterpriseFeatures.map(includedInBoth),
+      },
+    ] satisfies ComparisonGroup[],
   },
   selfHosted: {
     label: "Self-hosted",
@@ -87,7 +123,7 @@ export const pricingContent = {
         description: "Run Bigcapital on your own server for free.",
         monthlyPrice: 0,
         includes: "All features except Enterprise",
-        features: accountingFeatures,
+        features: communityFeatures,
         cta: {
           label: "Install free",
           href: externalLinks.dockerDeployment,
@@ -108,6 +144,20 @@ export const pricingContent = {
         },
       },
     ] satisfies PricingPlan[],
+    comparison: [
+      {
+        title: "Enterprise features",
+        features: enterpriseFeatures.map(({ label }) => ({
+          label,
+          free: false,
+          paid: true,
+        })),
+      },
+      {
+        title: "Self-hosted accounting",
+        features: communityFeatures.map(includedInBoth),
+      },
+    ] satisfies ComparisonGroup[],
   },
   faqTitle: "Frequently asked questions",
   questions: [
@@ -138,15 +188,6 @@ export const comparisonContent = {
   search: "Search features",
   placeholder: "Search",
   empty: "No matching features. Try another search.",
-  groups: [
-    { title: "Accounting", enterprise: false, features: accountingFeatures },
-    {
-      title: "Enterprise features",
-      enterprise: true,
-      features: enterpriseFeatures,
-    },
-  ],
-  unlimited: "Unlimited",
-  included: "Included",
+  included,
   excluded: "Not included",
 } as const;
