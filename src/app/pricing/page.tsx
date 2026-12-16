@@ -43,7 +43,7 @@ export default function PricingPage() {
           {hostingOptions.map(({ id, content, icon }) => (
             <label
               key={id}
-              className="flex h-9 cursor-pointer items-center gap-2 rounded-full px-3.5 font-medium text-white/70 transition-colors hover:text-white has-checked:bg-white has-checked:text-background has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-white"
+              className="flex h-9 cursor-pointer items-center gap-2 rounded-full px-3.5 font-medium text-white/70 transition-colors hover:text-white has-checked:bg-[#2f3036] has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-white"
             >
               <input
                 id={id}
