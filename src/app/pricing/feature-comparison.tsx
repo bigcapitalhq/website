@@ -46,7 +46,7 @@ export function FeatureComparison({
             <th
               key={name}
               scope="col"
-              className="py-4 text-sm font-medium tracking-tight text-white group-has-[#self-hosted:checked]:text-white/50 sm:text-xl lg:text-2xl"
+              className="py-4 text-sm font-medium tracking-tight text-white/50 sm:text-xl lg:text-2xl"
             >
               {name}
             </th>
