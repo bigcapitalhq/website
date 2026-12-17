@@ -22,6 +22,7 @@ export const socialLinks = {
 export const externalLinks = {
   signIn: `${appUrl}/auth/login`,
   signUp: `${appUrl}/auth/register`,
+  licensingPortal: "https://license.bigcapital.app",
   docs: "https://docs.bigcapital.app",
   apiReference: "https://docs.bigcapital.app/api-reference/introduction",
   dockerDeployment: "https://docs.bigcapital.app/deployment/docker",
