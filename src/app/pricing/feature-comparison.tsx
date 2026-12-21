@@ -1,4 +1,5 @@
 import { PricingIcon } from "@/components/pricing-icon";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import {
   comparisonContent as labels,
   type ComparisonGroup,
@@ -35,7 +36,10 @@ export function FeatureComparison({
   return (
     <table className="mt-16 w-full table-fixed border-collapse text-center text-sm text-white/70 max-[28rem]:block max-[28rem]:[&_tbody]:block lg:mt-24">
       <caption className="sr-only">{labels.title}</caption>
-      <thead className="sticky top-[72px] z-10 bg-background max-[28rem]:block">
+      <ScrollReveal
+        as="thead"
+        className="sticky top-[72px] z-10 bg-background max-[28rem]:block"
+      >
         <tr className="border-b border-white/10 max-[28rem]:grid max-[28rem]:grid-cols-3">
           <th
             scope="col"
@@ -52,9 +56,9 @@ export function FeatureComparison({
             </th>
           ))}
         </tr>
-      </thead>
+      </ScrollReveal>
       {groups.map(({ title, features }) => (
-        <tbody key={title}>
+        <ScrollReveal as="tbody" key={title}>
           <tr className="border-t border-white/10 max-[28rem]:block">
             <th
               scope="rowgroup"
@@ -82,7 +86,7 @@ export function FeatureComparison({
               ))}
             </tr>
           ))}
-        </tbody>
+        </ScrollReveal>
       ))}
     </table>
   );

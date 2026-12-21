@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PricingIcon } from "@/components/pricing-icon";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { routes } from "@/constants/links";
 import { pricingContent, type PricingPlan } from "@/constants/pricing";
 import { createPageMetadata } from "@/lib/metadata";
@@ -92,7 +93,7 @@ function PricingNotice() {
   const { priceCommitment, taxes, taxLink } = pricingContent.billing;
 
   return (
-    <div className="mx-auto mt-6 max-w-3xl text-center text-[13px] leading-5 text-balance text-white/65">
+    <ScrollReveal className="mx-auto mt-6 max-w-3xl text-center text-[13px] leading-5 text-balance text-white/65">
       <p className="mb-1 font-medium text-white/90">{priceCommitment}</p>
       <p>
         {taxes}{" "}
@@ -105,7 +106,7 @@ function PricingNotice() {
           {taxLink.label}
         </a>
       </p>
-    </div>
+    </ScrollReveal>
   );
 }
 
@@ -113,7 +114,7 @@ function PlanPrice({ plan }: { plan: PricingPlan }) {
   const { name, badge, monthlyPrice } = plan;
   const labelClass = "text-sm font-medium text-white";
   const priceClass =
-    "mt-4 flex items-baseline gap-2 text-[30px] leading-none font-medium tracking-[-0.06em] text-white sm:text-[36px] md:text-[42px] lg:text-[52px]";
+    "mt-4 flex items-baseline gap-x-2 gap-y-1 text-[30px] leading-none font-medium tracking-[-0.06em] text-white sm:text-[36px] sm:max-lg:flex-wrap md:text-[42px] lg:text-[52px]";
 
   if (monthlyPrice === null) {
     return (
@@ -136,8 +137,8 @@ function PlanPrice({ plan }: { plan: PricingPlan }) {
       </div>
       <p className={`${priceClass} tabular-nums`}>
         ${monthlyPrice}
-        <span className="font-mono text-sm font-normal tracking-normal text-white/65">
-          {pricingContent.monthlySuffix}
+        <span className="font-mono text-sm font-normal tracking-normal text-pretty text-white/65">
+          {plan.billingUnit}{pricingContent.monthlySuffix}
         </span>
       </p>
     </>
@@ -149,7 +150,8 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
   const highlighted = monthlyPrice !== null && monthlyPrice > 0;
 
   return (
-    <article
+    <ScrollReveal
+      as="article"
       className={`grid grid-rows-[auto_1fr_auto] p-6 sm:row-span-3 sm:grid-rows-subgrid sm:px-4 md:px-5 lg:p-5 ${highlighted ? "bg-white/[0.015]" : ""}`}
     >
       <div className="border-b border-white/10 pb-6">
@@ -181,7 +183,7 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
       >
         {cta.label}
       </a>
-    </article>
+    </ScrollReveal>
   );
 }
 
@@ -191,15 +193,22 @@ function PricingFaq() {
       aria-labelledby="pricing-faq"
       className="mt-20 grid items-start gap-8 border-t border-white/10 pt-12 lg:mt-28 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:pt-16"
     >
-      <h2
-        id="pricing-faq"
-        className="text-3xl leading-[1.08] font-medium tracking-tighter text-balance text-white lg:text-[44px]"
-      >
-        {pricingContent.faqTitle}
-      </h2>
+      <ScrollReveal>
+        <h2
+          id="pricing-faq"
+          className="text-3xl leading-[1.08] font-medium tracking-tighter text-balance text-white lg:text-[44px]"
+        >
+          {pricingContent.faqTitle}
+        </h2>
+      </ScrollReveal>
       <div className="divide-y divide-white/10 border-y border-white/10">
         {pricingContent.questions.map(({ question, answer }, index) => (
-          <details key={question} className="group/question">
+          <ScrollReveal
+            as="details"
+            key={question}
+            className="group/question"
+            delay={Math.min(index * 60, 240)}
+          >
             <summary className="flex cursor-pointer list-none items-center gap-4 py-5 text-[15px] font-medium focus-visible:outline-2 focus-visible:outline-white [&::-webkit-details-marker]:hidden">
               <span aria-hidden="true" className="font-mono text-xs text-white/55">
                 {String(index + 1).padStart(2, "0")}
@@ -209,13 +218,13 @@ function PricingFaq() {
                 viewBox="0 0 16 16"
                 fill="none"
                 aria-hidden="true"
-                className="ml-auto size-4 shrink-0 text-white/65 transition-transform group-open/question:rotate-45 motion-reduce:transition-none"
+                className="ml-auto size-4 shrink-0 text-white/65 transition-transform duration-200 group-open/question:rotate-45 motion-reduce:transition-none"
               >
                 <path d="M8 3v10M3 8h10" stroke="currentColor" strokeWidth="1.5" />
               </svg>
             </summary>
             <p className="px-8 pb-5 text-sm leading-6 text-white/70">{answer}</p>
-          </details>
+          </ScrollReveal>
         ))}
       </div>
     </section>

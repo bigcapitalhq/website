@@ -26,6 +26,7 @@ export type PricingPlan = {
   badge?: string;
   description: string;
   monthlyPrice: number | null;
+  billingUnit?: string;
   includes?: string;
   features: readonly Feature[];
   cta: CtaLink;
@@ -102,7 +103,7 @@ export const pricingContent = {
   metadata: {
     title: "Pricing",
     description:
-      "Compare Bigcapital Cloud and self-hosted accounting plans. Try every feature in the cloud or run Bigcapital on your own server for free.",
+      "Compare Bigcapital’s free and paid plans. Managed Cloud pricing is per organization. Self-hosted Enterprise pricing is per server instance.",
   },
   title: ["Accounting in the cloud", "or on your server"],
   hostingLabel: "Hosting",
@@ -135,14 +136,15 @@ export const pricingContent = {
       },
       {
         name: "Go",
-        badge: unlimited,
-        description: "Manage all your businesses for one monthly price.",
+        badge: "Managed",
+        description: "Manage your books online while Bigcapital handles hosting.",
         monthlyPrice: 20,
+        billingUnit: "Per organization",
         includes: "All features included",
         features: [
           { icon: "transactions", label: "Unlimited transactions" },
           { icon: "users", label: "Unlimited users" },
-          { icon: "building", label: "Unlimited organizations" },
+          { icon: "invoice", label: "Unlimited invoices and bills" },
           cloudHosting,
         ],
         cta: { label: "Choose Go", href: externalLinks.signUp },
@@ -157,13 +159,13 @@ export const pricingContent = {
       {
         title: "Cloud usage",
         features: [
+          { label: "Billing", values: ["Free", "Per organization", "By quote"] },
           {
             label: invoicesAndBills.label,
             values: [invoiceLimit, unlimited, unlimited],
           },
           { label: "Transactions", values: cloudUsage },
           { label: "Users", values: cloudUsage },
-          { label: "Organizations", values: cloudUsage },
           includedInAll(cloudHosting),
         ],
       },
@@ -195,6 +197,7 @@ export const pricingContent = {
         badge: "License",
         description: "Add advanced accounting and access controls to your server.",
         monthlyPrice: 20,
+        billingUnit: "Per server instance",
         includes: "Everything in Community, plus",
         features: enterpriseFeatures,
         cta: {
@@ -212,10 +215,13 @@ export const pricingContent = {
     comparison: [
       {
         title: "Enterprise features",
-        features: enterpriseFeatures.map(({ label }) => ({
-          label,
-          values: [false, true, true],
-        })),
+        features: [
+          { label: "Billing", values: ["Free", "Per server instance", "By quote"] },
+          ...enterpriseFeatures.map(({ label }) => ({
+            label,
+            values: [false, true, true] as const,
+          })),
+        ],
       },
       {
         title: "Self-hosted accounting",
@@ -233,17 +239,17 @@ export const pricingContent = {
     },
     {
       question: "What can I try for free in the cloud?",
-      answer: `You can try every feature with ${invoiceLimit} invoices and bills. Go removes the transaction limit and includes unlimited users and organizations.`,
+      answer: `You can try every feature with ${invoiceLimit} invoices and bills. Go includes unlimited transactions and users.`,
     },
     {
-      question: "Do I pay extra for more users or organizations on Go?",
+      question: "How does billing work on the Cloud Go plan?",
       answer:
-        "No. Your monthly Go subscription covers every user and organization you add.",
+        "Bigcapital bills each organization separately every month. You can add as many users as you like to each organization at no extra cost.",
     },
     {
       question: "Do I need a license to self-host Bigcapital?",
       answer:
-        "The Community edition is free to run on your server. You only need a paid license for Enterprise features such as budgeting, recurring journals, and SAML SSO.",
+        "Community is free to self-host. For Enterprise features such as budgeting, recurring journals, and SAML SSO, you pay a monthly license fee per server instance.",
     },
     {
       question: "How do I get a quote for a Custom plan?",
