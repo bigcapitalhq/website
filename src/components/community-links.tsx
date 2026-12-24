@@ -2,6 +2,7 @@ import { externalLinks } from "@/constants/links";
 
 interface CommunityLinksProps {
   stars: number | null;
+  members: number | null;
   onClick?: () => void;
 }
 
@@ -16,11 +17,21 @@ const exactNumberFormatter = new Intl.NumberFormat("en-US");
 const linkClassName =
   "inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-full border border-white/10 px-3.5 text-xs font-medium leading-none text-white/50 transition-colors hover:border-white/20 hover:bg-white/[0.06] hover:text-white active:bg-white/[0.1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:h-9 lg:flex-none";
 
-export function CommunityLinks({ stars, onClick }: CommunityLinksProps) {
+export function CommunityLinks({
+  stars,
+  members,
+  onClick,
+}: CommunityLinksProps) {
   const githubLabel =
     stars === null
       ? "Star the Bigcapital repository on GitHub"
       : `Star the Bigcapital repository on GitHub (${exactNumberFormatter.format(stars)} stars)`;
+  const memberCount =
+    members === null ? null : exactNumberFormatter.format(members);
+  const discordLabel =
+    memberCount === null
+      ? "Join the Bigcapital Discord server"
+      : `Join the Bigcapital Discord server (about ${memberCount} members)`;
 
   return (
     <div className="flex gap-2">
@@ -44,10 +55,12 @@ export function CommunityLinks({ stars, onClick }: CommunityLinksProps) {
         target="_blank"
         rel="noopener noreferrer"
         onClick={onClick}
+        aria-label={discordLabel}
+        title={discordLabel}
         className={linkClassName}
       >
         <DiscordIcon />
-        Discord
+        <span className="tabular-nums">{memberCount ?? "Discord"}</span>
       </a>
     </div>
   );

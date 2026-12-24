@@ -10,10 +10,14 @@ import {
   mainNavigation,
   navigationLabels,
 } from "@/constants/navigation";
+import { getDiscordMemberCount } from "@/lib/discord";
 import { getGitHubStars } from "@/lib/github";
 
 export async function Header() {
-  const githubStars = await getGitHubStars();
+  const [githubStars, discordMembers] = await Promise.all([
+    getGitHubStars(),
+    getDiscordMemberCount(),
+  ]);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-background/95 md:bg-background/80 md:backdrop-blur-xl">
@@ -30,7 +34,7 @@ export async function Header() {
         <DesktopNav navigation={mainNavigation} />
 
         <div className="hidden items-center justify-self-end gap-2 whitespace-nowrap lg:flex">
-          <CommunityLinks stars={githubStars} />
+          <CommunityLinks stars={githubStars} members={discordMembers} />
           <AccountAction
             action={accountActions.signIn}
             className="rounded-full px-3.5 py-1.5 text-base font-normal text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
@@ -41,7 +45,11 @@ export async function Header() {
           />
         </div>
 
-        <MobileMenu navigation={mainNavigation} githubStars={githubStars} />
+        <MobileMenu
+          navigation={mainNavigation}
+          githubStars={githubStars}
+          discordMembers={discordMembers}
+        />
       </div>
     </header>
   );

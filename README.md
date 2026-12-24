@@ -40,12 +40,15 @@ Optional search engine verification codes can be supplied with
 `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and
 `NEXT_PUBLIC_BING_SITE_VERIFICATION`.
 
-## GitHub star count
+## Header community counts
 
-The header displays the star count for the public Bigcapital repository. The
-count is fetched during prerendering, cached for an hour, and refreshed in the
-background. Unauthenticated GitHub API requests work out of the box. Set
-`GITHUB_TOKEN` to raise the API rate limit from 60 to 5,000 requests per hour.
+The header fetches GitHub stars and the approximate total membership of the
+Bigcapital Discord server in parallel during prerendering. Each count is cached
+for an hour and refreshed in the background. If a request fails, its button
+still works and shows “Star” or “Discord”.
+
+Both requests work without credentials. Set `GITHUB_TOKEN` to raise the
+GitHub API rate limit from 60 to 5,000 requests per hour.
 
 ## Learn More
 
