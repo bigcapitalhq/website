@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AccountAction } from "@/components/account-action";
+import { CommunityLinks } from "@/components/community-links";
 import { DesktopNav } from "@/components/desktop-nav";
-import { GitHubStars } from "@/components/github-stars";
 import { Logo } from "@/components/logo";
 import { MobileMenu } from "@/components/mobile-menu";
 import { routes } from "@/constants/links";
@@ -29,11 +29,8 @@ export async function Header() {
 
         <DesktopNav navigation={mainNavigation} />
 
-        <div className="hidden items-center justify-self-end gap-2 lg:flex">
-          <GitHubStars
-            stars={githubStars}
-            className="h-9 px-3.5 text-sm"
-          />
+        <div className="hidden items-center justify-self-end gap-2 whitespace-nowrap lg:flex">
+          <CommunityLinks stars={githubStars} />
           <AccountAction
             action={accountActions.signIn}
             className="rounded-full px-3.5 py-1.5 text-base font-normal text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"

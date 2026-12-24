@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AccountAction } from "@/components/account-action";
-import { GitHubStars } from "@/components/github-stars";
+import { CommunityLinks } from "@/components/community-links";
 import {
   accountActions,
   navigationLabels,
@@ -107,10 +107,9 @@ export function MobileMenu({ navigation, githubStars }: MobileMenuProps) {
           </nav>
 
           <div className="mt-4 flex flex-col gap-2 border-t border-white/10 pt-4">
-            <GitHubStars
+            <CommunityLinks
               stars={githubStars}
               onClick={() => setMenuOpen(false)}
-              className="h-11 w-full px-5 text-base font-medium"
             />
             <AccountAction
               action={accountActions.signIn}
