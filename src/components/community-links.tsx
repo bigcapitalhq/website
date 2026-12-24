@@ -6,10 +6,15 @@ interface CommunityLinksProps {
   onClick?: () => void;
 }
 
-const compactNumberFormatter = new Intl.NumberFormat("en-US", {
+const starCountFormatter = new Intl.NumberFormat("en-US", {
   notation: "compact",
   maximumFractionDigits: 1,
   roundingMode: "trunc",
+});
+
+const memberCountFormatter = new Intl.NumberFormat("en-US", {
+  notation: "compact",
+  maximumFractionDigits: 1,
 });
 
 const exactNumberFormatter = new Intl.NumberFormat("en-US");
@@ -26,12 +31,10 @@ export function CommunityLinks({
     stars === null
       ? "Star the Bigcapital repository on GitHub"
       : `Star the Bigcapital repository on GitHub (${exactNumberFormatter.format(stars)} stars)`;
-  const memberCount =
-    members === null ? null : exactNumberFormatter.format(members);
   const discordLabel =
-    memberCount === null
+    members === null
       ? "Join the Bigcapital Discord server"
-      : `Join the Bigcapital Discord server (about ${memberCount} members)`;
+      : `Join the Bigcapital Discord server (about ${exactNumberFormatter.format(members)} members)`;
 
   return (
     <div className="flex gap-2">
@@ -47,7 +50,7 @@ export function CommunityLinks({
         <span className="tabular-nums">
           {stars === null
             ? "Star"
-            : compactNumberFormatter.format(stars).toLowerCase()}
+            : starCountFormatter.format(stars).toLowerCase()}
         </span>
       </a>
       <a
@@ -60,7 +63,9 @@ export function CommunityLinks({
         className={linkClassName}
       >
         <DiscordIcon />
-        <span className="tabular-nums">{memberCount ?? "Discord"}</span>
+        <span className="tabular-nums">
+          {members === null ? "Discord" : memberCountFormatter.format(members)}
+        </span>
       </a>
     </div>
   );
