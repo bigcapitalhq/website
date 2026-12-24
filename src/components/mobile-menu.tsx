@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AccountAction } from "@/components/account-action";
-import { GitHubStars } from "@/components/github-stars";
+import { CommunityLinks } from "@/components/community-links";
 import {
   accountActions,
   navigationLabels,
@@ -15,12 +15,17 @@ import { isActiveNavPath } from "@/lib/navigation";
 interface MobileMenuProps {
   navigation: readonly NavItem[];
   githubStars: number | null;
+  discordMembers: number | null;
 }
 
 const linkClassName =
   "rounded-xl px-3 py-3 text-base font-normal transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
-export function MobileMenu({ navigation, githubStars }: MobileMenuProps) {
+export function MobileMenu({
+  navigation,
+  githubStars,
+  discordMembers,
+}: MobileMenuProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -107,10 +112,10 @@ export function MobileMenu({ navigation, githubStars }: MobileMenuProps) {
           </nav>
 
           <div className="mt-4 flex flex-col gap-2 border-t border-white/10 pt-4">
-            <GitHubStars
+            <CommunityLinks
               stars={githubStars}
+              members={discordMembers}
               onClick={() => setMenuOpen(false)}
-              className="h-11 w-full px-5 text-base font-medium"
             />
             <AccountAction
               action={accountActions.signIn}

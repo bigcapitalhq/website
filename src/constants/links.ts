@@ -12,6 +12,7 @@ export const routes = {
 const appUrl = "https://app.bigcapital.app";
 
 export const githubRepository = "bigcapitalhq/bigcapital";
+export const discordInviteCode = "c8nPBJafeb";
 
 export const socialLinks = {
   x: "https://twitter.com/BigcapitalHQ",
@@ -31,7 +32,7 @@ export const externalLinks = {
   roadmap: "https://github.com/bigcapitalhq/bigcapital/milestones",
   security: "https://github.com/bigcapitalhq/bigcapital/security",
   license: "https://github.com/bigcapitalhq/bigcapital/blob/develop/LICENSE",
-  discord: "https://discord.gg/c8nPBJafeb",
+  discord: `https://discord.gg/${discordInviteCode}`,
   status: "https://bigcapital.statuspage.io",
   ossFriends: "https://bigcapital.app/oss-friends",
   communityX: "https://twitter.com/bigcapitalhq",
