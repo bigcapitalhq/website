@@ -4,6 +4,8 @@ import matter from "gray-matter";
 import { remark } from "remark";
 import html from "remark-html";
 import { blogAuthor } from "@/constants/blog";
+import { contentDates } from "@/lib/content-dates";
+import { enhanceMarkdownImages, prioritizeFirstImage } from "@/lib/markdown-images";
 
 export type BlogAuthor = {
   name: string;
@@ -18,22 +20,19 @@ export type BlogCover = {
   height: number;
 };
 
-type PngSize = {
-  width: number;
-  height: number;
-};
-
 export type BlogPost = {
   slug: string;
   title: string;
   description: string;
   date: string;
+  updated?: string;
   publishedAt: Date;
   formattedDate: string;
   readingTime: number;
   order: number;
   author: BlogAuthor;
   cover?: BlogCover;
+  images: string[];
   contentHtml: string;
 };
 
@@ -41,6 +40,7 @@ type BlogFrontmatter = {
   title?: unknown;
   description?: unknown;
   date?: unknown;
+  updated?: unknown;
   order?: unknown;
   cover?: unknown;
   coverAlt?: unknown;
@@ -49,7 +49,6 @@ type BlogFrontmatter = {
 };
 
 const blogDirectory = path.join(process.cwd(), "content/blog");
-const publicDirectory = path.resolve(process.cwd(), "public");
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
   month: "long",
@@ -57,37 +56,6 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
   timeZone: "UTC",
 });
-
-/*
- * Dates in frontmatter are calendar dates without a time or timezone. Parsing
- * them as UTC keeps the displayed day stable regardless of the build machine.
- */
-function parseDate(value: string) {
-  const match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(value);
-
-  if (!match) {
-    throw new Error(`Invalid blog post date "${value}". Use YYYY-MM-DD.`);
-  }
-
-  const [, year, month, day] = match;
-  const date = new Date(
-    Date.UTC(Number(year), Number(month) - 1, Number(day)),
-  );
-
-  if (
-    date.getUTCFullYear() !== Number(year) ||
-    date.getUTCMonth() !== Number(month) - 1 ||
-    date.getUTCDate() !== Number(day)
-  ) {
-    throw new Error(`Invalid blog post date "${value}".`);
-  }
-
-  return date;
-}
-
-function toIsoDate(date: Date) {
-  return date.toISOString().slice(0, 10);
-}
 
 function requireString(
   value: unknown,
@@ -113,88 +81,18 @@ function requireNumber(
   return value;
 }
 
-/*
- * Markdown images render as plain <img> tags. Add intrinsic dimensions so the
- * browser can reserve space while images lazy-load, and wrap standalone images
- * in a figure so their title can be shown as a caption.
- */
-async function enhanceImages(contentHtml: string) {
-  const sources = Array.from(
-    contentHtml.matchAll(/<img\s[^>]*src="([^"]+)"/g),
-    (match) => match[1],
+// Use a standalone image's title as visible text, keeping its alt text intact.
+function captionImages(html: string) {
+  return html.replace(
+    /<p>\s*(<img\s(?:[^">]|"[^"]*")*>)\s*<\/p>/g,
+    (_, tag: string) => {
+      const title = /\s+title="([^"]*)"/.exec(tag);
+      if (!title) return `<figure>${tag}</figure>`;
+
+      const caption = title[1].replaceAll("<", "&lt;");
+      return `<figure>${tag.replace(title[0], "")}<figcaption>${caption}</figcaption></figure>`;
+    },
   );
-  const sizes = new Map<string, PngSize>();
-
-  await Promise.all(
-    sources.map(async (src) => {
-      const size = await readPngSize(src);
-      if (size) sizes.set(src, size);
-    }),
-  );
-
-  const withFigures = contentHtml.replace(
-    /<p>\s*(<img\s[^>]*>)\s*<\/p>/g,
-    (_match: string, tag: string) => renderFigure(tag, sizes),
-  );
-
-  return withFigures.replace(/<img\s[^>]*>/g, (tag) =>
-    enhanceImageTag(tag, sizes),
-  );
-}
-
-function renderFigure(tag: string, sizes: Map<string, PngSize>) {
-  const caption = readAttribute(tag, "title");
-  const image = enhanceImageTag(tag, sizes, true);
-
-  return `<figure>${image}${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`;
-}
-
-function enhanceImageTag(
-  tag: string,
-  sizes: Map<string, PngSize>,
-  stripTitle = false,
-) {
-  if (tag.includes(' loading="')) return tag;
-
-  const src = readAttribute(tag, "src");
-  const size = src ? sizes.get(src) : undefined;
-  const dimensions = size
-    ? ` width="${size.width}" height="${size.height}"`
-    : "";
-  const withoutTitle = stripTitle ? tag.replace(/\s+title="[^"]*"/, "") : tag;
-
-  return withoutTitle.replace(
-    "<img ",
-    `<img loading="lazy" decoding="async"${dimensions} `,
-  );
-}
-
-function readAttribute(tag: string, name: string) {
-  return new RegExp(`\\s${name}="([^"]*)"`).exec(tag)?.[1];
-}
-
-async function readPngSize(src: string) {
-  if (!src.startsWith("/")) return undefined;
-
-  const filePath = path.resolve(publicDirectory, `.${src}`);
-
-  if (!filePath.startsWith(`${publicDirectory}${path.sep}`)) return undefined;
-
-  try {
-    const buffer = await readFile(filePath);
-
-    // PNG stores width and height in the IHDR chunk, starting at byte 16.
-    if (buffer.length < 24 || buffer.toString("ascii", 1, 4) !== "PNG") {
-      return undefined;
-    }
-
-    return {
-      width: buffer.readUInt32BE(16),
-      height: buffer.readUInt32BE(20),
-    };
-  } catch {
-    return undefined;
-  }
 }
 
 function estimateReadingTime(content: string) {
@@ -234,12 +132,13 @@ async function renderPost(filename: string): Promise<BlogPost> {
   const { data, content } = matter(fileContents);
   const frontmatter = data as BlogFrontmatter;
 
-  const dateValue =
-    frontmatter.date instanceof Date
-      ? toIsoDate(frontmatter.date)
-      : requireString(frontmatter.date, "date", filename);
-  const publishedAt = parseDate(dateValue);
+  const dates = contentDates(frontmatter, filename);
   const processedContent = await remark().use(html).process(content);
+  const cover = parseCover(frontmatter, filename);
+  const body = await enhanceMarkdownImages(
+    captionImages(processedContent.toString()),
+    "(min-width: 768px) 712px, calc(100vw - 36px)",
+  );
 
   return {
     slug,
@@ -249,14 +148,14 @@ async function renderPost(filename: string): Promise<BlogPost> {
       "description",
       filename,
     ),
-    date: toIsoDate(publishedAt),
-    publishedAt,
-    formattedDate: dateFormatter.format(publishedAt),
+    ...dates,
+    formattedDate: dateFormatter.format(dates.publishedAt),
     readingTime: estimateReadingTime(content),
     order: requireNumber(frontmatter.order, "order", filename),
     author: blogAuthor,
-    cover: parseCover(frontmatter, filename),
-    contentHtml: await enhanceImages(processedContent.toString()),
+    cover,
+    contentHtml: cover ? body.contentHtml : prioritizeFirstImage(body.contentHtml),
+    images: cover ? [cover.src, ...body.images] : body.images,
   };
 }
 

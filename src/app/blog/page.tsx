@@ -45,7 +45,7 @@ export default async function BlogPage() {
               <p className="text-[32px] font-normal leading-none tracking-tighter text-white/50 tabular-nums">
                 {String(posts.length).padStart(2, "0")}
               </p>
-              <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.2em] text-white/40">
+              <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.2em] text-white/50">
                 {blogContent.index.countLabel}
               </p>
             </div>

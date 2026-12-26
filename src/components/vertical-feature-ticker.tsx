@@ -91,6 +91,7 @@ export function VerticalFeatureTicker({
     <div className="w-full">
       <div
         aria-hidden="true"
+        data-nosnippet=""
         className="relative mx-auto w-full max-w-2xl select-none"
       >
         <div

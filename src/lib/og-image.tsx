@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { Logo } from "@/components/logo";
 import { ogImageContent } from "@/constants/og";
 import { siteConfig } from "@/lib/site";
 
@@ -42,42 +43,13 @@ export function renderOgImage({
             width: "100%",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center" }}>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: 56,
-                height: 56,
-                borderRadius: 16,
-                background: "#ffffff",
-                color: "#050a10",
-                fontSize: 34,
-                fontWeight: 700,
-              }}
-            >
-              B
-            </div>
-
-            <div
-              style={{
-                display: "flex",
-                marginLeft: 18,
-                fontSize: 34,
-                fontWeight: 600,
-                letterSpacing: "-0.03em",
-              }}
-            >
-              {siteConfig.name}
-            </div>
-          </div>
+          <Logo width={260} height={36} />
 
           {eyebrow ? (
             <div
               style={{
                 display: "flex",
-                color: "rgba(245, 245, 245, 0.45)",
+                color: "rgba(245, 245, 245, 0.65)",
                 fontSize: 22,
                 fontWeight: 500,
                 letterSpacing: "0.2em",
@@ -113,7 +85,7 @@ export function renderOgImage({
               display: "flex",
               maxWidth: 820,
               marginTop: 24,
-              color: "rgba(245, 245, 245, 0.55)",
+              color: "rgba(245, 245, 245, 0.7)",
               fontSize: 28,
               lineHeight: 1.35,
             }}
@@ -127,7 +99,7 @@ export function renderOgImage({
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            color: "rgba(245, 245, 245, 0.4)",
+            color: "rgba(245, 245, 245, 0.6)",
             fontSize: 22,
           }}
         >

@@ -21,7 +21,18 @@ const nextConfig: NextConfig = {
     inlineCss: true,
   },
   images: {
+    // Include widths for the article columns and the 950px mobile carousel.
+    deviceSizes: [640, 750, 828, 960, 1080, 1200, 1440, 1664, 1920, 2048, 2560, 3840],
     formats: ["image/avif", "image/webp"],
+  },
+  async redirects() {
+    return [
+      {
+        source: "/about",
+        destination: "/blog/announcing-bigcapital",
+        permanent: false,
+      },
+    ];
   },
   async headers() {
     return [
@@ -30,7 +41,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
+            value: "public, max-age=3600, stale-while-revalidate=86400",
           },
         ],
       },
@@ -39,7 +50,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
+            value: "public, max-age=3600, stale-while-revalidate=86400",
           },
         ],
       },

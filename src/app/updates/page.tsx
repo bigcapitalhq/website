@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { StructuredData } from "@/components/structured-data";
 import { routes } from "@/constants/links";
 import { updatesContent } from "@/constants/updates";
 import { createPageMetadata } from "@/lib/metadata";
+import { createUpdatesStructuredData } from "@/lib/structured-data";
 import { getUpdates } from "@/lib/updates";
+import UpdatesLayout from "./updates-layout";
 
 export const metadata: Metadata = createPageMetadata({
   title: updatesContent.metadata.title,
@@ -15,7 +18,8 @@ export default async function UpdatesPage() {
   const updates = await getUpdates();
 
   return (
-    <div>
+    <UpdatesLayout heading="h1">
+      <StructuredData data={createUpdatesStructuredData(updates)} />
       {updates.map((update) => (
         <article
           key={update.id}
@@ -30,7 +34,7 @@ export default async function UpdatesPage() {
             </time>
           </div>
 
-          <div className="w-full max-w-[588px]">
+          <div className="w-full min-w-0 max-w-[588px]">
             <h2 className="mb-[2.65rem] text-[22px] font-semibold leading-snug tracking-[-0.5px] text-white md:text-2xl">
               <Link
                 href={`${routes.updates}/${update.id}`}
@@ -48,6 +52,6 @@ export default async function UpdatesPage() {
           </div>
         </article>
       ))}
-    </div>
+    </UpdatesLayout>
   );
 }

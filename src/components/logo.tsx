@@ -1,11 +1,15 @@
 type LogoProps = {
   className?: string;
+  width?: number;
+  height?: number;
 };
 
-export function Logo({ className }: LogoProps) {
+export function Logo({ className, width, height }: LogoProps) {
   return (
     <svg
       viewBox="0 0 309.09 42.89"
+      width={width}
+      height={height}
       className={className}
       aria-hidden="true"
       focusable="false"

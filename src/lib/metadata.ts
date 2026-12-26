@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { routes } from "@/constants/links";
+import { ogImageContent } from "@/constants/og";
 import { siteConfig } from "@/lib/site";
 
 type PageMetadataOptions = {
@@ -34,6 +36,7 @@ export function createPageMetadata({
   return {
     ...(title ? { title: { absolute: socialTitle } } : {}),
     description,
+    ...(authors ? { authors: authors.map((name) => ({ name })) } : {}),
     alternates: { canonical: path },
     openGraph: {
       type,
@@ -42,6 +45,21 @@ export function createPageMetadata({
       siteName: siteConfig.name,
       title: socialTitle,
       description,
+      // Home and article routes have file-based, versioned images. Other
+      // pages lose the root image when replacing openGraph. Next also uses
+      // this image for Twitter when a page has no dedicated Twitter card.
+      ...(type === "website" && path !== routes.home
+        ? {
+            images: [
+              {
+                url: "/opengraph-image",
+                width: 1200,
+                height: 630,
+                alt: ogImageContent.alt,
+              },
+            ],
+          }
+        : {}),
       ...(type === "article" && publishedTime ? { publishedTime } : {}),
       ...(type === "article" && modifiedTime ? { modifiedTime } : {}),
       ...(type === "article" && authors ? { authors } : {}),

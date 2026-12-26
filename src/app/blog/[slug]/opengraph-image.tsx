@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { blogContent } from "@/constants/blog";
 import { getPost, getPosts } from "@/lib/blog";
 import { renderOgImage } from "@/lib/og-image";
@@ -23,9 +24,11 @@ export default async function Image({
   const { slug } = await params;
   const post = await getPost(slug);
 
+  if (!post) notFound();
+
   return renderOgImage({
     eyebrow: blogContent.og.eyebrow,
-    title: post?.title ?? blogContent.og.fallbackTitle,
-    description: post?.description ?? blogContent.og.fallbackDescription,
+    title: post.title,
+    description: post.description,
   });
 }

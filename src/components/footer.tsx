@@ -8,9 +8,9 @@ export function Footer() {
         <div className="grid grid-cols-4 gap-x-6 gap-y-6 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-12">
           {footerContent.groups.map((group) => (
             <div key={group.title} className="col-span-2">
-              <h3 className="my-3 text-[14px] font-medium leading-5 text-[#ededed]">
+              <h2 className="my-3 text-[14px] font-medium leading-5 text-[#ededed]">
                 {group.title}
-              </h3>
+              </h2>
 
               <ul className="m-0 list-none p-0">
                 {group.links.map((link) => (
@@ -24,7 +24,7 @@ export function Footer() {
         </div>
       </nav>
 
-      <p className="mt-10 text-[12px] leading-5 text-white/35">
+      <p className="mt-10 text-[12px] leading-5 text-white/50">
         {footerContent.copyright}
       </p>
     </footer>

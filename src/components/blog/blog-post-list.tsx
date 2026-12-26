@@ -23,7 +23,7 @@ export function BlogPostList({ posts }: BlogPostListProps) {
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] uppercase tracking-[0.14em] text-white/50 md:block md:pt-1.5">
                 <span
                   aria-hidden="true"
-                  className="tabular-nums text-white/30 md:mb-1.5 md:block"
+                  className="tabular-nums text-white/50 md:mb-1.5 md:block"
                 >
                   {entryNumber}
                 </span>

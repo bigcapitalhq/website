@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { AuthorMark } from "@/components/blog/author-mark";
 import { BlogCta } from "@/components/blog/blog-cta";
 import { StructuredData } from "@/components/structured-data";
@@ -10,12 +9,15 @@ import { blogContent } from "@/constants/blog";
 import { routes } from "@/constants/links";
 import { getNextPost, getPost, getPosts, type BlogPost } from "@/lib/blog";
 import { createPageMetadata } from "@/lib/metadata";
-import { createPostStructuredData } from "@/lib/structured-data";
+import { createArticleStructuredData } from "@/lib/structured-data";
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
 };
 
+// Each URL ships a complete static article, including for readers without JS.
+// Navigation can wait for that page instead of showing a shared loading shell.
+export const instant = false;
 export const ensureStatic = "navigation";
 
 export async function generateStaticParams() {
@@ -30,33 +32,20 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getPost(slug);
 
-  if (!post) return {};
+  if (!post) notFound();
 
   return createPageMetadata({
     title: post.title,
     description: post.description,
     path: `${routes.blog}/${post.slug}`,
     type: "article",
-    publishedTime: `${post.date}T00:00:00.000Z`,
+    publishedTime: post.publishedAt.toISOString(),
+    modifiedTime: post.updated,
     authors: [post.author.name],
   });
 }
 
-export default function BlogPostPage({ params }: BlogPostPageProps) {
-  return (
-    <main
-      id="main-content"
-      tabIndex={-1}
-      className="flex flex-1 flex-col focus:outline-none"
-    >
-      <Suspense fallback={<BlogPostFallback />}>
-        <BlogPostArticle params={params} />
-      </Suspense>
-    </main>
-  );
-}
-
-async function BlogPostArticle({ params }: BlogPostPageProps) {
+export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
   const post = await getPost(slug);
 
@@ -65,15 +54,22 @@ async function BlogPostArticle({ params }: BlogPostPageProps) {
   const nextPost = await getNextPost(post.slug);
 
   return (
-    <>
-      <StructuredData data={createPostStructuredData(post)} />
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="flex flex-1 flex-col focus:outline-none"
+    >
+      <StructuredData data={createArticleStructuredData(post)} />
 
       <div className="mx-auto w-full max-w-[760px] container-px pt-14 pb-20 md:px-6 md:pt-20">
         <article aria-labelledby="post-title">
           <header>
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/50">
+            <Link
+              href={routes.blog}
+              className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/50 hover:text-white"
+            >
               {blogContent.post.eyebrow}
-            </p>
+            </Link>
 
             <h1
               id="post-title"
@@ -117,8 +113,8 @@ async function BlogPostArticle({ params }: BlogPostPageProps) {
                 alt={post.cover.alt}
                 width={post.cover.width}
                 height={post.cover.height}
-                priority
-                sizes="(min-width: 808px) 712px, calc(100vw - 48px)"
+                preload
+                sizes="(min-width: 768px) 712px, calc(100vw - 36px)"
                 className="h-auto w-full"
               />
             </div>
@@ -149,7 +145,7 @@ async function BlogPostArticle({ params }: BlogPostPageProps) {
       </div>
 
       <BlogCta />
-    </>
+    </main>
   );
 }
 
@@ -180,7 +176,7 @@ function ReadNext({ post }: { post: BlogPost }) {
         className="group mt-6 flex items-start justify-between gap-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
       >
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-white/40">
+          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-white/50">
             {blogContent.post.nextPostLabel}
           </p>
 
@@ -194,27 +190,5 @@ function ReadNext({ post }: { post: BlogPost }) {
         </div>
       </Link>
     </section>
-  );
-}
-
-function BlogPostFallback() {
-  return (
-    <div
-      aria-hidden="true"
-      className="mx-auto w-full max-w-[760px] animate-pulse container-px pt-14 pb-20 motion-reduce:animate-none md:px-6 md:pt-20"
-    >
-      <div className="h-3 w-20 rounded bg-white/10" />
-      <div className="mt-10 h-3 w-14 rounded bg-white/5" />
-      <div className="mt-6 h-11 w-full rounded bg-white/10" />
-      <div className="mt-3 h-11 w-4/5 rounded bg-white/10" />
-      <div className="mt-5 h-4 w-2/3 rounded bg-white/5" />
-      <div className="mt-8 h-16 w-full rounded bg-white/5" />
-      <div className="mt-8 aspect-[3/2] w-full rounded-lg bg-white/5" />
-      <div className="mt-12 space-y-4">
-        <div className="h-4 w-full rounded bg-white/5" />
-        <div className="h-4 w-11/12 rounded bg-white/5" />
-        <div className="h-4 w-5/6 rounded bg-white/5" />
-      </div>
-    </div>
   );
 }

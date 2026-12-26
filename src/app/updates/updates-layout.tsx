@@ -1,8 +1,13 @@
+import type { ReactNode } from "react";
 import { updatesContent } from "@/constants/updates";
 
 export default function UpdatesLayout({
   children,
-}: LayoutProps<"/updates">) {
+  heading: Heading,
+}: {
+  children: ReactNode;
+  heading: "h1" | "p";
+}) {
   return (
     <main
       id="main-content"
@@ -12,9 +17,9 @@ export default function UpdatesLayout({
       <header className="border-b border-white/10">
         <div className="container-px pb-10 pt-20 md:px-6 md:pb-12 md:pt-24 lg:px-8">
           <div className="lg:ml-[calc(25%+1.5rem)]">
-            <h1 className="text-[32px] font-normal leading-none tracking-[-0.5px] text-white/50 md:text-[40px]">
+            <Heading className="text-[32px] font-normal leading-none tracking-[-0.5px] text-white/50 md:text-[40px]">
               {updatesContent.layout.title}
-            </h1>
+            </Heading>
 
             <p className="mt-3 text-[15px] leading-6 text-white/50">
               {updatesContent.layout.description}

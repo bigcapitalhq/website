@@ -166,10 +166,7 @@ h6 {
   font-size: 2.25rem;
 }
 
-.changelog-content h2 {
-  font-size: 1.875rem;
-}
-
+.changelog-content h2,
 .changelog-content h3 {
   font-size: 1.5rem;
 }

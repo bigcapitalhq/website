@@ -20,7 +20,7 @@ export function LegalPage({ document }: LegalPageProps) {
       <header className="border-b border-white/10">
         <div className="container-px pb-10 pt-16 md:px-6 md:pb-14 md:pt-24 lg:px-8">
           <div className="mx-auto w-full max-w-5xl">
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/40">
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/50">
               {legalContent.eyebrow}
             </p>
 
@@ -40,7 +40,7 @@ export function LegalPage({ document }: LegalPageProps) {
           {document.headings.length > 0 ? (
             <aside className="lg:order-last lg:sticky lg:top-24 lg:self-start">
               <details className="group border-b border-white/10 pb-4 lg:hidden">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[11px] font-medium uppercase tracking-[0.2em] text-white/40 [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[11px] font-medium uppercase tracking-[0.2em] text-white/50 [&::-webkit-details-marker]:hidden">
                   {legalContent.tocLabel}
                   <span
                     aria-hidden="true"
@@ -56,7 +56,7 @@ export function LegalPage({ document }: LegalPageProps) {
               </details>
 
               <div className="hidden lg:block">
-                <h2 className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/40">
+                <h2 className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/50">
                   {legalContent.tocLabel}
                 </h2>
 
@@ -78,7 +78,7 @@ export function LegalPage({ document }: LegalPageProps) {
                 aria-label={legalContent.documentsLabel}
                 className="mt-16 border-t border-white/10 pt-6"
               >
-                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/40">
+                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/50">
                   {legalContent.relatedLabel}
                 </p>
 

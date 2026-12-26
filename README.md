@@ -29,16 +29,27 @@ Set `NEXT_PUBLIC_SITE_URL` to the canonical production origin before deploying,
 without a trailing slash:
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://bigcapital.app
+NEXT_PUBLIC_SITE_URL=https://www.bigcapital.app
 ```
 
-This value powers canonical URLs, Open Graph URLs, `robots.txt`, and
-`sitemap.xml`. Preview and local deployments are automatically marked
-`noindex`.
+This value powers canonical URLs, sharing previews, structured data,
+`robots.txt`, and `sitemap.xml`. The default matches the live redirect to
+`www.bigcapital.app`. Builds using the old apex domain are normalized to
+the same origin. Development and Vercel preview deployments are marked
+`noindex`. Outside Vercel, production builds assume an indexable deployment.
 
 Optional search engine verification codes can be supplied with
 `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and
 `NEXT_PUBLIC_BING_SITE_VERIFICATION`.
+
+Run `pnpm build && pnpm check:seo` to check production HTML, canonical
+URLs, internal links, social images, structured data, and sitemap entries
+without starting a server.
+
+Blog posts use their Markdown descriptions. Product updates use the title
+and publication date for their metadata. Both support an optional
+`updated: "YYYY-MM-DD"` for significant revisions. Local PNG screenshots
+under `public/images` are included in the image sitemap automatically.
 
 ## Header community counts
 
