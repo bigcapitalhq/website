@@ -14,7 +14,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       images: homeContent.showcase.slides.map(({ src }) => siteUrlFor(src)),
     },
     { url: siteUrlFor(routes.pricing) },
-    { url: siteUrlFor(routes.about) },
     { url: siteUrlFor(routes.terms) },
     { url: siteUrlFor(routes.privacy) },
     { url: siteUrlFor(routes.blog) },

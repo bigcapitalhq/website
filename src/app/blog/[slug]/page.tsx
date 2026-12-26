@@ -83,14 +83,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </p>
 
             <div className="mt-8 flex flex-col gap-4 border-y border-white/10 py-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex flex-wrap items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white/50 tabular-nums">
+              <div className="flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white/50 tabular-nums">
                 <time dateTime={post.date}>{post.formattedDate}</time>
-                {post.updated && (
-                  <span>
-                    Updated{" "}
-                    <time dateTime={post.updated}>{post.formattedUpdated}</time>
-                  </span>
-                )}
                 <span aria-hidden="true">·</span>
                 <span>
                   {post.readingTime} {blogContent.post.readingTimeSuffix}

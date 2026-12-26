@@ -1,4 +1,4 @@
-import { externalLinks, routes } from "@/constants/links";
+import { externalLinks } from "@/constants/links";
 
 export type FaqEntry = {
   question: string;
@@ -25,16 +25,6 @@ export const faqs = [
     question: "What can I do with Bigcapital?",
     answer:
       "Create and manage sales and purchase invoices, track inventory and expenses, record multi-currency transactions, invite your accountant, and run financial reports such as balance sheets, profit and loss, and cash flow statements.",
-  },
-  {
-    question: "Can I use Bigcapital as a QuickBooks alternative?",
-    answer:
-      "Yes. You can invoice customers, track stock, and reconcile bank transactions in the cloud or on your own server. See which reports and workflows to check before",
-    link: {
-      label: "switching from QuickBooks",
-      href: `${routes.blog}/quickbooks-alternative`,
-      after: ".",
-    },
   },
   {
     question: "Can I invite my accountant or team?",
@@ -76,11 +66,6 @@ export const faqs = [
   {
     question: "Is Bigcapital free?",
     answer:
-      "Yes. You can try every feature on the free Cloud plan or self-host the Community edition for free under the AGPL-3.0 license. Enterprise features on your own server require a paid license. Compare",
-    link: {
-      label: "Cloud and self-hosted plans",
-      href: routes.pricing,
-      after: ".",
-    },
+      "Yes. You can try every feature on the free Cloud plan or self-host the Community edition for free under the AGPL-3.0 license. Enterprise features on your own server require a paid license.",
   },
 ] as const satisfies readonly FaqEntry[];

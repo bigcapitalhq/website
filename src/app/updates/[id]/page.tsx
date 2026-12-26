@@ -8,6 +8,7 @@ import { createPageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
 import { createArticleStructuredData } from "@/lib/structured-data";
 import { getUpdate, getUpdates } from "@/lib/updates";
+import UpdatesLayout from "../updates-layout";
 
 type UpdatePageProps = {
   params: Promise<{ id: string }>;
@@ -50,37 +51,39 @@ export default async function UpdatePage({ params }: UpdatePageProps) {
   if (!update) notFound();
 
   return (
-    <article className="flex flex-col items-start gap-6 container-px py-12 md:flex-row md:px-6 md:py-20 lg:px-8">
-      <StructuredData data={createArticleStructuredData(update)} />
-      <div className="flex flex-col text-sm md:sticky md:top-24 md:mt-2.5 md:w-1/4 md:shrink-0">
-        <time
-          dateTime={update.date}
-          className="uppercase tracking-[0.08em] text-white/50"
-        >
-          {update.formattedDate}
-        </time>
-
-        <p className="mt-4">
-          <Link
-            href={routes.updates}
-            prefetch={false}
-            className="text-white/50 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+    <UpdatesLayout heading="p">
+      <article className="flex flex-col items-start gap-6 md:flex-row">
+        <StructuredData data={createArticleStructuredData(update)} />
+        <div className="flex flex-col text-sm md:sticky md:top-24 md:mt-2.5 md:w-1/4 md:shrink-0">
+          <time
+            dateTime={update.date}
+            className="uppercase tracking-[0.08em] text-white/50"
           >
-            {updatesContent.detail.backLabel}
-          </Link>
-        </p>
-      </div>
+            {update.formattedDate}
+          </time>
 
-      <div className="w-full min-w-0 max-w-[588px]">
-        <h1 className="mb-8 text-balance text-[30px] font-semibold leading-tight tracking-tight text-white md:text-[40px]">
-          {update.title}
-        </h1>
+          <p className="mt-4">
+            <Link
+              href={routes.updates}
+              prefetch={false}
+              className="text-white/50 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              {updatesContent.detail.backLabel}
+            </Link>
+          </p>
+        </div>
 
-        <div
-          className="changelog-content"
-          dangerouslySetInnerHTML={{ __html: update.contentHtml }}
-        />
-      </div>
-    </article>
+        <div className="w-full min-w-0 max-w-[588px]">
+          <h1 className="mb-[2.65rem] text-[22px] font-semibold leading-snug tracking-[-0.5px] text-white md:text-2xl">
+            {update.title}
+          </h1>
+
+          <div
+            className="changelog-content"
+            dangerouslySetInnerHTML={{ __html: update.contentHtml }}
+          />
+        </div>
+      </article>
+    </UpdatesLayout>
   );
 }

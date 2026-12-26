@@ -1,6 +1,6 @@
 export const ogImageContent = {
-  alt: "Bigcapital — Open-source accounting software",
-  title: "Open-source accounting software",
+  alt: "Bigcapital — AI-native accounting infrastructure",
+  title: "AI-native accounting infrastructure",
   description:
     "Automated bookkeeping, invoicing, expenses, inventory, and real-time financial reporting.",
   footer: "Open source · Cloud or self-hosted",

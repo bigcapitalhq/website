@@ -147,7 +147,6 @@ function blogAuthor(post: BlogPost) {
     name: post.author.name,
     jobTitle: post.author.role,
     worksFor: { "@id": organizationId },
-    url: siteUrlFor(routes.about),
   };
 }
 
@@ -156,8 +155,8 @@ export function createBlogStructuredData(posts: readonly BlogPost[]) {
     "@context": "https://schema.org",
     "@type": "Blog",
     "@id": `${blogUrl}#blog`,
-    name: blogContent.index.title,
-    description: blogContent.metadata.description,
+    name: blogContent.structuredData.name,
+    description: blogContent.structuredData.description,
     url: blogUrl,
     inLanguage: siteConfig.locale,
     isPartOf: { "@id": websiteId },
@@ -200,10 +199,12 @@ export function createUpdatesStructuredData(updates: readonly Update[]) {
 export function createArticleStructuredData(article: BlogPost | Update) {
   const isPost = "slug" in article;
   const sectionUrl = isPost ? blogUrl : updatesUrl;
-  const section = isPost ? "Blog" : updatesContent.layout.title;
+  const section = isPost
+    ? blogContent.structuredData.breadcrumbs.blog
+    : updatesContent.layout.title;
   const url = `${sectionUrl}/${isPost ? article.slug : article.id}`;
   const breadcrumbs = [
-    { name: "Home", item: siteConfig.url },
+    { name: blogContent.structuredData.breadcrumbs.home, item: siteConfig.url },
     { name: section, item: sectionUrl },
     { name: article.title, item: url },
   ];

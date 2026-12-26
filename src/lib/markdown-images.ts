@@ -32,10 +32,7 @@ async function readPngSize(src: string) {
  * Keep the original URL in remark's sanitized src for crawlers and fallback
  * clients. Browsers can select an optimized variant for the article column.
  */
-export async function enhanceMarkdownImages(
-  html: string,
-  { sizes, eagerFirst }: { sizes: string; eagerFirst: boolean },
-) {
+export async function enhanceMarkdownImages(html: string, sizes: string) {
   const imagePattern = /<img src="([^"]+)"/g;
   const sources = [
     ...new Set(Array.from(html.matchAll(imagePattern), (match) => match[1])),
@@ -59,15 +56,15 @@ export async function enhanceMarkdownImages(
     }),
   );
 
-  let first = true;
-  const contentHtml = html.replace(imagePattern, (_, src: string) => {
-    const loading =
-      first && eagerFirst
-        ? 'loading="eager" fetchpriority="high"'
-        : 'loading="lazy"';
-    first = false;
-    return `<img ${loading} decoding="async"${attributes.get(src) ?? ""} src="${src}"`;
-  });
+  const contentHtml = html.replace(imagePattern, (_, src: string) =>
+    `<img loading="lazy" decoding="async"${attributes.get(src) ?? ""} src="${src}"`,
+  );
 
   return { contentHtml, images: sources.filter((src) => attributes.has(src)) };
+}
+
+// A standalone article can prioritize its first image. The changelog lists
+// every article together, so it keeps the default lazy loading.
+export function prioritizeFirstImage(html: string) {
+  return html.replace('<img loading="lazy"', '<img loading="eager" fetchpriority="high"');
 }

@@ -14,6 +14,12 @@ assert.ok(read("robots.txt.body").includes(`Sitemap: ${origin}/sitemap.xml`));
 
 const paths = new Set(urls.map((url) => new URL(url).pathname));
 assert.equal(paths.size, urls.length, "Duplicate sitemap URLs");
+const { redirects } = JSON.parse(readFileSync(".next/routes-manifest.json", "utf8"));
+const redirectsToPages = new Map(
+  redirects
+    .filter(({ destination }) => paths.has(destination))
+    .map(({ source, destination }) => [source, destination]),
+);
 const titles = new Set();
 const descriptions = new Set();
 const linked = new Set();
@@ -62,9 +68,10 @@ for (const url of urls) {
   for (const [, href] of html.matchAll(/<a\b[^>]*? href="([^"]+)"/g)) {
     const target = new URL(href, url);
     if (target.origin !== origin || target.pathname === pathname) continue;
-    assert.ok(paths.has(target.pathname) || existsSync(join("public", target.pathname)),
+    const destination = redirectsToPages.get(target.pathname) ?? target.pathname;
+    assert.ok(paths.has(destination) || existsSync(join("public", destination)),
       `Broken or unlisted link from ${url} to ${href}`);
-    linked.add(target.pathname);
+    linked.add(destination);
   }
 }
 

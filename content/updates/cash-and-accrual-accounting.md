@@ -1,6 +1,5 @@
 ---
 title: 'Switch between cash and accrual accounting'
-description: "Compare invoiced sales with payments collected by switching the same Bigcapital profit and loss report between cash and accrual accounting."
 date: '2026-10-23'
 ---
 

@@ -5,7 +5,7 @@ import { remark } from "remark";
 import html from "remark-html";
 import { blogAuthor } from "@/constants/blog";
 import { contentDates } from "@/lib/content-dates";
-import { enhanceMarkdownImages } from "@/lib/markdown-images";
+import { enhanceMarkdownImages, prioritizeFirstImage } from "@/lib/markdown-images";
 
 export type BlogAuthor = {
   name: string;
@@ -28,7 +28,6 @@ export type BlogPost = {
   updated?: string;
   publishedAt: Date;
   formattedDate: string;
-  formattedUpdated?: string;
   readingTime: number;
   order: number;
   author: BlogAuthor;
@@ -138,7 +137,7 @@ async function renderPost(filename: string): Promise<BlogPost> {
   const cover = parseCover(frontmatter, filename);
   const body = await enhanceMarkdownImages(
     captionImages(processedContent.toString()),
-    { sizes: "(min-width: 768px) 712px, calc(100vw - 36px)", eagerFirst: !cover },
+    "(min-width: 768px) 712px, calc(100vw - 36px)",
   );
 
   return {
@@ -151,14 +150,11 @@ async function renderPost(filename: string): Promise<BlogPost> {
     ),
     ...dates,
     formattedDate: dateFormatter.format(dates.publishedAt),
-    formattedUpdated: dates.updated
-      ? dateFormatter.format(new Date(dates.updated))
-      : undefined,
     readingTime: estimateReadingTime(content),
     order: requireNumber(frontmatter.order, "order", filename),
     author: blogAuthor,
     cover,
-    contentHtml: body.contentHtml,
+    contentHtml: cover ? body.contentHtml : prioritizeFirstImage(body.contentHtml),
     images: cover ? [cover.src, ...body.images] : body.images,
   };
 }

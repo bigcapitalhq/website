@@ -25,6 +25,15 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 750, 828, 960, 1080, 1200, 1440, 1664, 1920, 2048, 2560, 3840],
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/about",
+        destination: "/blog/announcing-bigcapital",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {

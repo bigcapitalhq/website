@@ -3,8 +3,9 @@ import path from "node:path";
 import matter from "gray-matter";
 import { remark } from "remark";
 import html from "remark-html";
+import { updatesContent } from "@/constants/updates";
 import { contentDates } from "@/lib/content-dates";
-import { enhanceMarkdownImages } from "@/lib/markdown-images";
+import { enhanceMarkdownImages, prioritizeFirstImage } from "@/lib/markdown-images";
 
 export type Update = {
   id: string;
@@ -20,7 +21,6 @@ export type Update = {
 
 type UpdateFrontmatter = {
   title: string;
-  description: string;
   date?: unknown;
   updated?: unknown;
 };
@@ -45,26 +45,21 @@ async function renderUpdate(filename: string): Promise<Update> {
     throw new Error(`Update "${filename}" is missing a title.`);
   }
 
-  if (
-    typeof frontmatter.description !== "string" ||
-    !frontmatter.description.trim()
-  ) {
-    throw new Error(`Update "${filename}" is missing a description.`);
-  }
-
+  const title = frontmatter.title.trim();
   const dates = contentDates(frontmatter, filename);
+  const formattedDate = dateFormatter.format(dates.publishedAt);
   const processedContent = await remark().use(html).process(content);
-  const body = await enhanceMarkdownImages(processedContent.toString(), {
-    sizes: "(min-width: 624px) 588px, calc(100vw - 36px)",
-    eagerFirst: true,
-  });
+  const body = await enhanceMarkdownImages(
+    processedContent.toString(),
+    "(min-width: 624px) 588px, calc(100vw - 36px)",
+  );
 
   return {
     id,
-    title: frontmatter.title.trim(),
-    description: frontmatter.description.trim(),
+    title,
+    description: updatesContent.detail.metadataDescription(formattedDate, title),
     ...dates,
-    formattedDate: dateFormatter.format(dates.publishedAt),
+    formattedDate,
     ...body,
   };
 }
@@ -85,5 +80,10 @@ export async function getUpdates(): Promise<Update[]> {
 export async function getUpdate(id: string) {
   const updates = await getUpdates();
 
-  return updates.find((update) => update.id === id);
+  const update = updates.find((entry) => entry.id === id);
+  if (!update) return;
+
+  // The release title is an h2 in the changelog and an h1 on its own page.
+  const contentHtml = update.contentHtml.replace(/<(\/?)h3>/g, "<$1h2>");
+  return { ...update, contentHtml: prioritizeFirstImage(contentHtml) };
 }

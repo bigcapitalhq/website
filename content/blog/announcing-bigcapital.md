@@ -1,6 +1,6 @@
 ---
 title: "Announcing Bigcapital"
-description: "Why we built Bigcapital, an open-source accounting system for business owners and accountants who want automated bookkeeping and real-time reports."
+description: "Introducing Bigcapital: a modern, open-source core accounting system built for speed and scale."
 date: "2024-05-05"
 order: 3
 cover: "/images/blog/announcing-bigcapital/cover.png"
@@ -29,6 +29,6 @@ This is why accounting software is still one of the oldest and most popular type
 
 ## Get started
 
-**Bigcapital Cloud** is the easiest way to run Bigcapital. [Create a free account](https://app.bigcapital.app/auth/register) and share your feedback in our [Discord community](https://discord.gg/c8nPBJafeb).
+**Bigcapital Cloud** is the easiest way to run Bigcapital. [Sign up](https://app.bigcapital.app/auth/register) and share your feedback with us through our [community](https://community.bigcapital.app).
 
-You can also [install Bigcapital Community Edition with Docker](https://docs.bigcapital.app/deployment/docker) and run it on your own server. Explore the [source code on GitHub](https://github.com/bigcapitalhq/bigcapital) or see [what’s changed since launch](/updates).
+You can also [install](https://docs.bigcapital.app/deployment/docker) and self-host Bigcapital Community Edition yourself since it is open source. With [2,300+ GitHub stars](https://github.com/bigcapitalhq/bigcapital), you can find the instructions for self-hosting Bigcapital.

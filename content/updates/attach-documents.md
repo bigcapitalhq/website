@@ -1,22 +1,24 @@
 ---
-title: 'Attach documents to invoices, bills, and expenses'
-description: "Keep receipts with their transactions in Bigcapital, connect a bank account through Plaid on Cloud, and print invoice or expense lists."
+title: 'Attach documents to your transactions'
 date: '2024-06-04'
-updated: "2026-12-26"
 ---
 
-You can now attach a receipt to an expense, a supplier’s PDF to a bill, or a supporting document to an invoice or bank transaction. Open the transaction to find the original file alongside the entry. Only users in your organization can see the attachments.
+You can now upload and attach documents to any type of transaction like invoice, bill, expense, or even physical bank transaction, to retrieve the source documents easily later on, it's only visible to you and other users of your organization.
 
-If you self-host Bigcapital, configure the S3 environment variables before uploading files.
+This allows for more organized recordkeeping, In a digital system, it makes losing or forgetting these documents almost impossible.
 
-![Invoice INV-00001 with two attached files and options to upload, view or delete documents](/images/updates/attach-attachments/attachments.png)
+You'll need to configure S3 environment variables on the self-hosted edition before using the feature.
 
-## Connect bank feeds with Plaid
+![Screenshot of profit/loss sheet in Bigcapital.](/images/updates/attach-attachments/attachments.png "Title")
 
-Bigcapital Cloud can now import transactions automatically through Plaid. Choose your bank and connect the account to bring deposits and withdrawals into Bigcapital. Once transactions arrive, you can [set up bank rules](/updates/bank-rules) to categorize them.
+### Bank feeds syncing
 
-![Plaid prompts the user to connect a bank account from the Bigcapital banking dashboard](/images/updates/attach-attachments/bank-feeds-plaid.png)
+Now in Bigcapital Cloud, you can connect your bank to Bigcapital and set up bank feeds automatically to import transactions from your bank or financial institution directly into your Bigcapital organisation, that will eliminate the need to import transactions manually.
 
-## Print lists and tables
+Bigcapital works with Plaid, a specialist provider of secure bank data connections, to offer the ability to automatically import your bank transaction data.
 
-You can now print the chart of accounts and lists of invoices, bills, and expenses, in addition to financial reports.
+![Screenshot of profit/loss sheet in Bigcapital.](/images/updates/attach-attachments/bank-feeds-plaid.png "Title")
+
+### Print resource tables
+
+Previously, printing was limited to financial reports only. With this major release, you can now print any resource table, including invoices, charts of accounts, bills, expenses, and more. This enhancement is important for accounting, as it facilitates better record-sharing by providing hard copies of essential documents.

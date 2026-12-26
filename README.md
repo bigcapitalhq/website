@@ -46,9 +46,9 @@ Run `pnpm build && pnpm check:seo` to check production HTML, canonical
 URLs, internal links, social images, structured data, and sitemap entries
 without starting a server.
 
-Blog posts and product updates use Markdown frontmatter with a unique
-`title`, a short `description`, and the original publication `date`.
-Use `updated: "YYYY-MM-DD"` for significant revisions. Local PNG screenshots
+Blog posts use their Markdown descriptions. Product updates use the title
+and publication date for their metadata. Both support an optional
+`updated: "YYYY-MM-DD"` for significant revisions. Local PNG screenshots
 under `public/images` are included in the image sitemap automatically.
 
 ## Header community counts
