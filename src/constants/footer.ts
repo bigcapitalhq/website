@@ -57,6 +57,7 @@ export const footerContent = {
         { label: "Terms of Use", href: routes.terms },
         { label: "Privacy Policy", href: routes.privacy },
         { label: "Security", href: externalLinks.security },
+        { label: "Service Status", href: externalLinks.status },
       ],
     },
     {
