@@ -1,16 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { StructuredData } from "@/components/structured-data";
 import { routes } from "@/constants/links";
 import { updatesContent } from "@/constants/updates";
 import { createPageMetadata } from "@/lib/metadata";
+import { siteConfig } from "@/lib/site";
+import { createArticleStructuredData } from "@/lib/structured-data";
 import { getUpdate, getUpdates } from "@/lib/updates";
 
 type UpdatePageProps = {
   params: Promise<{ id: string }>;
 };
 
+// Serve the complete static release note before JavaScript runs. The article
+// depends on its URL, so navigation can wait for it instead of a shared shell.
+export const instant = false;
 export const ensureStatic = "navigation";
 
 export async function generateStaticParams() {
@@ -25,35 +30,28 @@ export async function generateMetadata({
   const { id } = await params;
   const update = await getUpdate(id);
 
-  if (!update) return {};
+  if (!update) notFound();
 
   return createPageMetadata({
     title: update.title,
-    description: updatesContent.detail.metadataDescription(
-      update.formattedDate,
-      update.title,
-    ),
+    description: update.description,
     path: `${routes.updates}/${update.id}`,
     type: "article",
+    publishedTime: update.publishedAt.toISOString(),
+    modifiedTime: update.updated,
+    authors: [siteConfig.name],
   });
 }
 
-export default function UpdatePage({ params }: UpdatePageProps) {
-  return (
-    <Suspense fallback={<UpdateFallback />}>
-      <UpdateArticle params={params} />
-    </Suspense>
-  );
-}
-
-async function UpdateArticle({ params }: UpdatePageProps) {
+export default async function UpdatePage({ params }: UpdatePageProps) {
   const { id } = await params;
   const update = await getUpdate(id);
 
   if (!update) notFound();
 
   return (
-    <article className="flex flex-col items-start gap-6 md:flex-row">
+    <article className="flex flex-col items-start gap-6 container-px py-12 md:flex-row md:px-6 md:py-20 lg:px-8">
+      <StructuredData data={createArticleStructuredData(update)} />
       <div className="flex flex-col text-sm md:sticky md:top-24 md:mt-2.5 md:w-1/4 md:shrink-0">
         <time
           dateTime={update.date}
@@ -73,10 +71,10 @@ async function UpdateArticle({ params }: UpdatePageProps) {
         </p>
       </div>
 
-      <div className="w-full max-w-[588px]">
-        <h2 className="mb-[2.65rem] text-[22px] font-semibold leading-snug tracking-[-0.5px] text-white md:text-2xl">
+      <div className="w-full min-w-0 max-w-[588px]">
+        <h1 className="mb-8 text-balance text-[30px] font-semibold leading-tight tracking-tight text-white md:text-[40px]">
           {update.title}
-        </h2>
+        </h1>
 
         <div
           className="changelog-content"
@@ -84,23 +82,5 @@ async function UpdateArticle({ params }: UpdatePageProps) {
         />
       </div>
     </article>
-  );
-}
-
-function UpdateFallback() {
-  return (
-    <div
-      aria-hidden="true"
-      className="flex animate-pulse flex-col items-start gap-6 motion-reduce:animate-none md:flex-row"
-    >
-      <div className="h-4 w-28 rounded bg-white/10 md:w-1/4" />
-
-      <div className="w-full max-w-[588px]">
-        <div className="h-7 w-3/4 rounded bg-white/10" />
-        <div className="mt-6 h-4 w-full rounded bg-white/5" />
-        <div className="mt-3 h-4 w-11/12 rounded bg-white/5" />
-        <div className="mt-3 h-4 w-4/5 rounded bg-white/5" />
-      </div>
-    </div>
   );
 }

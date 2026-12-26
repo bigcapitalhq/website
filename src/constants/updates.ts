@@ -2,18 +2,17 @@ import { externalLinks } from "@/constants/links";
 
 export const updatesContent = {
   metadata: {
-    title: "Updates",
-    description: "A changelog of the latest updates for Bigcapital",
+    title: "Accounting Software Updates and Release Notes",
+    description:
+      "See what’s new in Bigcapital, including bank reconciliation, budgeting, inventory tracking, and invoicing. Explore each release with examples and screenshots.",
   },
   layout: {
-    title: "Changelog",
-    description: "A changelog of the latest updates for Bigcapital",
+    title: "Product updates",
+    description: "New Bigcapital features, with examples from the ledger.",
     followLabel: "Follow us on X",
     followHref: externalLinks.communityX,
   },
   detail: {
-    backLabel: "← Back to Updates",
-    metadataDescription: (date: string, title: string) =>
-      `A Bigcapital product update from ${date}: ${title}`,
+    backLabel: "← All product updates",
   },
 } as const;

@@ -1,33 +1,26 @@
 ---
-title: 'Invoice PDF Template Customization'
+title: 'Custom invoice PDFs and Stripe payment links'
+description: "Create branded invoice PDF templates in Bigcapital, connect Stripe, and send customers a payment link to view, download, or pay an invoice online."
 date: '2024-10-01'
+updated: "2026-12-26"
 ---
 
-Welcome to the September release of Bigcapital, Today we’re super excited to release new major features that many customers have been waiting for, one of highighted feature is **the invoice PDF customization**.
+You can now create multiple PDF templates for invoices, estimates, receipts, credit notes, and payment receipts. Add your company logo, choose your primary and secondary colors, edit labels, and hide fields your customer doesn’t need.
 
-With Bigcapital's September release, users can now customize their invoice, estimate, receipt, credit note, or payment receipt to better align with their brand identity and business needs. This allows businesses to change primary or secondary colors, add their company logo, change label text, or even hidding some items from PDF documents you don’t want to show them to the customer.
+For example, if two branches use different logos or payment terms, save a template for each one. You can create as many standard invoice templates as you need.
 
-You can easily add multiple invoice templates for different scenarios, such as different payment terms or logos. There’s no limit to how many standard invoice templates you can create.
+![Invoice template editor with brand colors and a company logo applied to the PDF preview](/images/updates/october-update/invoice-customization.png)
 
+## Accept payments with Stripe
 
-![Invoice customization](/images/updates/october-update/invoice-customization.png "Invoice customization")
+Connect an existing Stripe account to Bigcapital to accept online invoice payments. You can use a separate Stripe account for a different business and accept payments in multiple currencies.
 
-### Stripe Integration
+![Payment Methods settings with Stripe marked as active](/images/updates/october-update/stripe-integration.png)
 
-Stripe is a standard payment infrastructure being used by most customers who running their business on the internet, we have partnered with Stripe so you can accept online payments so your customers can pay for your invoices using their preferred payment method.
+## Share an invoice payment link
 
-One of the key focuses when building the Stripe integration with Bigcapital was ensuring a seamless connecting with your Stripe account. You don’t need to create a new Stripe account – simply connect your existing Stripe account to Bigcapital and start issuing invoices and accepting payments right away, all through your Stripe business account. always you have the choice to create seperate Stripe business account for different use cases.
+Generate a link for an invoice and send it by email or through another channel. Your customer can open the link to view the invoice, download a PDF, or pay online.
 
-With Bigcapital and Stripe, you can accept payments in multiple currencies, to allow your international customers to pay in their local currency.
+![Customer payment page with options to download, view or pay the invoice](/images/updates/october-update/invoice-payment-link.png)
 
-![Stripe integration](/images/updates/october-update/stripe-integration.png "Stripe integration")
-
-### Invoice Payment Link
-
-Invoice Payment Links! Now, you can easily share a unique payment link with your customers, allowing them to view or download their invoice and pay online. Simply generate the link for any invoice and send it via email or share it through other channels.
-
-Your customers can click the link, view their invoice, and complete the payment using their preferred method, making the payment process quicker and more convenient than ever.
-
-![Invoice payment link](/images/updates/october-update/invoice-payment-link.png "Invoice payment link")
-
-We would like to develop and improve the receivable service further, aiming to fully automated in the next upcoming releases.
+You can also [customize invoice emails and payment pages](/updates/october-release) to match the PDF.

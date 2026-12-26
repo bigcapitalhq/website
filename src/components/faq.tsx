@@ -35,6 +35,7 @@ export function Faq() {
 }
 
 function FaqAnswer({ faq }: { faq: FaqEntry }) {
+  const external = faq.link?.href.startsWith("https:");
   return (
     <>
       <p>
@@ -44,8 +45,8 @@ function FaqAnswer({ faq }: { faq: FaqEntry }) {
             {" "}
             <a
               href={faq.link.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
             >
               {faq.link.label}
             </a>

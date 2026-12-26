@@ -1,24 +1,26 @@
 ---
-title: 'Multi-select transactions categorization'
+title: 'Categorize multiple bank transactions at once'
+description: "Match several bank deposits or withdrawals at once, exclude duplicates, pause bank feeds, and record overpayments as credit in Bigcapital."
 date: '2024-08-06'
+updated: "2026-12-26"
 ---
 
-Today, we are excited to announce a major release with significant improvements to our banking service. One of the most important features is the ability to categorize or match multiple bank transactions with a single Bigcapital transaction at once.
+Select several deposits or withdrawals in Banking to categorize them together or match them to a single Bigcapital transaction. For example, if a customer pays one invoice in two installments, select both deposits to review the possible matches together.
 
-Additionally, we have introduced **bulk transactions excluding and un-excluding**. In the banking service, you can now perform actions for multiple transactions, such as deposits or withdrawals, at once. This is especially useful if you have hundreds or thousands of duplicated transactions. Excluding actions allows you to eliminate duplicated transactions from your statement and ensure they are not included in the organization's financial statements.
+You can also exclude several duplicate transactions in one step. Excluded transactions stay out of your financial statements. If you exclude an entry by mistake, you can restore it.
 
-![Multi-transactions-categorization](/images/updates/multi-transactions-categorization/main.png "Multi-transactions-categorization")
+![Two bank deposits selected together, with possible matches shown in the side panel](/images/updates/multi-transactions-categorization/main.png)
 
-### Pause, resume or stop bank account connection.
+## Pause, resume, or disconnect a bank feed
 
-When you connect your bank account Bigcapital syncs all the bank transactions to Bigcapital, now you can decide to pause or resume the automatic transactions syncing temporarily for any specific bank account for better control or disconnect the bank account disconnection entirely.
+Pause syncing for one bank account without affecting your other accounts. Resume when you’re ready to import transactions again.
 
-When disconnecting the bank account connection you need to verify and connect the bank account connection again. If you disconnect an account from online banking, your existing accounting data won't change. You can always reconnect it anytime to start sync transactions again.
+Disconnecting a bank account keeps existing entries in your books. You’ll need to reconnect and verify the account to start syncing again.
 
-### Record overpayments as a credit.
+## Record customer overpayments as credit
 
-When a customer pays more than the invoiced amount or pays in advance in some cases, the excess payment can be recorded as a credit. This credit can then be applied to future invoices, ensuring accurate financial records and automating the reconciliation of customers and vendors accounts 
+If a customer pays in advance or sends more than the invoiced amount, record the excess as a credit. You can then apply it to a future invoice.
 
-### Billing page
+## Manage billing
 
-With the new improvements in the billing page, you can upgrade the subscription plan, change the payment method or even pause the subscription and view the current status of your organization's subscription.
+The billing page now shows your subscription status and lets you upgrade your plan, change the payment method, or pause a subscription.

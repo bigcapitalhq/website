@@ -1,32 +1,26 @@
 ---
-title: "Bigcapital — Open-source Alternative to QuickBooks"
-description: "An open-source, self-hosted alternative to QuickBooks for inventory, multi-currency, and real-time reporting."
+title: "Bigcapital, an Open-Source QuickBooks Alternative"
+description: "See how Bigcapital handles bank reconciliation, inventory, multiple currencies, and financial reports. Compare cloud and self-hosted accounting options."
 date: "2024-05-06"
+updated: "2026-12-26"
 order: 1
 ---
 
-When we started building Bigcapital, the goal was to create a modern, advanced open-source core accounting system with deep, multi-dimensional financial statements and insightful KPIs. We also wanted it to integrate with sales platforms like Shopify and Stripe, and with banking systems, so Bigcapital could become the financial backbone that tracks every business transaction and turns it into clear reports for accountants and business owners.
+If you’re looking for an alternative to QuickBooks that you can run on your own server, Bigcapital gives you a choice. You can install the open-source Community edition with Docker or use Bigcapital Cloud and let us handle hosting and updates.
 
-*In my opinion, great core accounting software should have:*
+Before switching, try a month of your own transactions. Enter a customer invoice, record a payment, and compare the results with the reports you already use. If you sell physical goods, check that your stock levels and inventory valuation match as well.
 
-- **Insightful financial statements**, three-dimensional reports, and analysis KPIs that give executives a clear picture of the organization's financial position.
-- **Integrations with other systems**, so sales, POS, payment, and payroll tools can sync transactions into the accounting system automatically.
-- **An intuitive user interface** for everyone, regardless of their technical or accounting background.
-- **Inventory tracking**, including FIFO and average-cost tracking, for e-commerce companies and any business that sells physical goods.
-
-## Key features of Bigcapital — a QuickBooks alternative
-
-Some of the features that make Bigcapital a strong alternative to QuickBooks are:
+## What to check before switching
 
 ### Financial statements
 
-The main benefit of recording every transaction in an accounting system is getting financial statements and reports that can be filtered and customized. The Reports section includes the balance sheet, trial balance, profit and loss, journal, general ledger, inventory summary, inventory valuation, A/R summary, A/P summary, and reports for sales and purchases.
+Start with the balance sheet, trial balance, and profit and loss statement. If you invoice a customer in November and collect payment in December, the sale appears in different months depending on your [cash or accrual reporting basis](/updates/cash-and-accrual-accounting). You can switch between both views in the same report.
 
 ![Screenshot of the profit and loss report in Bigcapital.](/images/blog/quickbooks-alternative/screen-0.png "The profit and loss report, with comparative periods.")
 
 ### Inventory management
 
-Bigcapital helps you organize inventory, find products across warehouses, track stock levels, and receive reorder alerts. You can also create bundles by grouping multiple products and services.
+Bigcapital helps you find products across warehouses, track stock levels, and receive reorder alerts. You can also create bundles by grouping multiple products and services. If you sell perishable goods, [inventory batch tracking](/updates/inventory-batch-tracking) lets you trace expiry dates and allocate a sale across batches.
 
 ![Screenshot of the items list in Bigcapital.](/images/blog/quickbooks-alternative/screen-4.png "Items, stock levels, and bundles.")
 
@@ -42,18 +36,17 @@ Multi-currency accounting simplifies global business. Bigcapital supports transa
 
 ![Screenshot of a customer with a foreign currency balance.](/images/blog/quickbooks-alternative/screen-2.png "Multi-currency balances roll up under one customer.")
 
-### Banking sync
+### Bank feeds and reconciliation
 
-Connect your bank accounts and sync transactions directly into the ledger. Whether you work with multiple currencies or consolidate balances under customers and vendors, your financial statements stay up to date.
+On Bigcapital Cloud, you can connect a bank account through Plaid. Set up [bank rules](/updates/bank-rules) to categorize recurring transactions, review suggested matches, and [reconcile payments and deposits](/updates/bank-reconciliation) against your statement.
 
 ![Screenshot of automatic bank syncing in Bigcapital.](/images/blog/quickbooks-alternative/screen-3.png "Bank feeds keep the ledger current.")
 
-### Cloud and self-hosted accounting
+## Should you use Cloud or self-host?
 
-Bigcapital Cloud gives you access to your financial data from anywhere, automatic updates, and easier collaboration. You can also host Bigcapital on your own server for more control over data security and customization, with simple CLI commands for installation and setup.
+- **Bigcapital Cloud** includes hosting and updates. You can try every feature on the free plan. The Go plan supports unlimited users and transactions and is billed per organization.
+- **Self-hosted Community** is free to run on your own server. You manage installation, updates, and backups. Features such as [budgeting](/updates/budgeting), batch tracking, and [multiple workspaces](/updates/workspaces) require an Enterprise license when you self-host.
 
 ## Getting started with Bigcapital
 
-**Bigcapital Cloud** is the easiest way to run Bigcapital. [Sign up](https://app.bigcapital.app/auth/register) and get the early adopter plan for unlimited users and full feature access.
-
-You can also install and self-host Bigcapital yourself since it is [open source](https://github.com/bigcapitalhq/bigcapital). With 2,100+ GitHub stars, you can find the [instructions](https://docs.bigcapital.app/deployment/docker) for self-hosting Bigcapital.
+[Compare pricing and features](/pricing), [start a free Cloud account](https://app.bigcapital.app/auth/register), or follow the [Docker installation guide](https://docs.bigcapital.app/deployment/docker). The [Bigcapital source code](https://github.com/bigcapitalhq/bigcapital) is available on GitHub.

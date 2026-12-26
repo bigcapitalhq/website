@@ -1,11 +1,11 @@
 ---
-title: "The Early Adopters Plan"
-description: "The first 200 subscribers get every feature, unlimited users, and priority support for a year."
+title: "The Bigcapital Early Adopter Plan (Archived)"
+description: "Our 2024 Early Adopter Plan gave the first 200 Bigcapital Cloud subscribers a year of access and priority support. The offer has ended."
 date: "2024-05-06"
 order: 2
 ---
 
-> **From the archive:** This post was published in May 2024. The Early Adopter Plan is no longer available.
+> **From the archive** — This post was published in May 2024. The Early Adopter Plan is no longer available. [Compare current Bigcapital plans](/pricing).
 
 A few days ago we launched the **Bigcapital Cloud** service and the early adopter plan, with the goal of attracting the first group of beta users who are willing to collaborate and help refine the product. Since we want Bigcapital to be a highly community-driven product, we were looking for 200 early adopters to give us deeper feedback and feature requests, so the product could better serve the market.
 

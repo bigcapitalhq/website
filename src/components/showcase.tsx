@@ -7,11 +7,13 @@ import {
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { homeContent } from "@/constants/home";
 
-const slides = homeContent.showcase.slides.map((slide) => (
+const slides = homeContent.showcase.slides.map((slide, index) => (
   <Image
     key={slide.src}
     src={slide.src}
     alt={slide.alt}
+    loading={index === 0 ? "eager" : "lazy"}
+    fetchPriority={index === 0 ? "high" : "low"}
     fill
     sizes="(min-width: 1280px) 1216px, (min-width: 1024px) calc(100vw - 64px), (min-width: 768px) calc(100vw - 48px), 950px"
     // Cover keeps the screenshots edge-to-edge; anchoring to the top keeps

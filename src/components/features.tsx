@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { VerticalFeatureTicker } from "@/components/vertical-feature-ticker";
 import { homeContent } from "@/constants/home";
+import { routes } from "@/constants/links";
 
 export function Features() {
   const { features } = homeContent;
@@ -22,6 +24,20 @@ export function Features() {
           <p className="mt-5 max-w-md text-pretty text-[18px] leading-7 text-white/50">
             {features.description}
           </p>
+
+          <ul className="mt-6 space-y-2 text-sm text-white/80">
+            {features.guides.map(({ id, label }) => (
+              <li key={id}>
+                <Link
+                  className="underline decoration-white/25 underline-offset-4 hover:text-white"
+                  href={`${routes.updates}/${id}`}
+                  prefetch={false}
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
 
           <ul className="sr-only">
             {features.items.map((feature) => (

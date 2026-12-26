@@ -101,11 +101,11 @@ function serviceComparison(services: readonly Feature[]): ComparisonGroup {
 
 export const pricingContent = {
   metadata: {
-    title: "Pricing",
+    title: "Pricing for Cloud and Self-Hosted Accounting",
     description:
       "Compare Bigcapital’s free and paid plans. Managed Cloud pricing is per organization. Self-hosted Enterprise pricing is per server instance.",
   },
-  title: ["Accounting in the cloud", "or on your server"],
+  title: ["Pricing for cloud and", "self-hosted accounting"],
   hostingLabel: "Hosting",
   monthlySuffix: "/mo.",
   customLabel: "For larger teams",

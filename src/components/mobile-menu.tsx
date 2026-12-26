@@ -102,7 +102,7 @@ export function MobileMenu({
                   className={`${linkClassName} ${
                     isActive
                       ? "bg-white/[0.06] text-white"
-                      : "text-white/40 hover:bg-white/[0.06] hover:text-white"
+                      : "text-white/50 hover:bg-white/[0.06] hover:text-white"
                   }`}
                 >
                   {item.label}

@@ -3,9 +3,9 @@ import { externalLinks, socialLinks } from "@/constants/links";
 export const siteContent = {
   name: "Bigcapital",
   legalName: "Bigcapital Technology, Inc.",
-  title: "Bigcapital | AI-Native Accounting Software",
+  title: "Bigcapital | AI-Native, Open-Source Accounting Software",
   description:
-    "Open-source, AI-native accounting software for automated bookkeeping, invoicing, expenses, inventory, and real-time financial reporting. Cloud or self-hosted.",
+    "Automate bookkeeping, send invoices, track inventory and reconcile bank transactions with Bigcapital. Use the cloud or self-host for free with Docker.",
   twitterHandle: "@BigcapitalHQ",
   license: externalLinks.license,
   locale: "en",

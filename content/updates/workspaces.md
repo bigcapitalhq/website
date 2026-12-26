@@ -1,5 +1,6 @@
 ---
 title: 'Manage multiple organizations with Workspaces'
+description: "Manage multiple businesses or clients with one Bigcapital login. Switch workspaces, keep each ledger separate, and compare assets and liabilities."
 date: '2026-06-20'
 ---
 

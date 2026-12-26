@@ -13,9 +13,9 @@ export const homeSections: { builtForScale: boolean; trustedBy: boolean } = {
 
 export const homeContent = {
   intro: {
-    title: "AI-native open-source core accounting infrastructure",
+    title: "AI-native, open-source accounting software",
     description:
-      "Control your business bookkeeping with automated accounting and run intelligent reports for faster decision-making.",
+      "Automate bookkeeping, send invoices, and track expenses and inventory with Bigcapital. Run it in the cloud or on your own server.",
     ctas: {
       primary: primaryCta,
       secondary: selfHostedCta,
@@ -47,9 +47,14 @@ export const homeContent = {
     title: "Trusted by growing finance teams",
   },
   features: {
-    title: "Discover the features you need",
+    title: "From bank transactions to financial reports",
     description:
-      "Connected accounting modules that keep your books accurate, your reports current, and your team in sync.",
+      "Match payments to invoices and check your books against your bank statement. Switch between cash and accrual reports to see what you collected and what you earned.",
+    guides: [
+      { label: "Bank reconciliation", id: "bank-reconciliation" },
+      { label: "Cash and accrual reports", id: "cash-and-accrual-accounting" },
+      { label: "Budget vs. actual", id: "budgeting" },
+    ],
     items: [
       "Sales Invoicing",
       "Customizable Invoices",
@@ -57,12 +62,12 @@ export const homeContent = {
       "Inventory Tracking",
       "Expense Accounting",
       "Multi-currency Accounting",
-      "Receivable Accounts",
-      "Payable Accounts",
-      "Accural Accounting",
+      "Accounts Receivable",
+      "Accounts Payable",
+      "Accrual Accounting",
       "Cash Accounting",
-      "Tax Supported",
-      "Bank Feeds Syncing",
+      "Sales Tax",
+      "Automatic Bank Feeds",
       "Bank Reconciliation",
       "General Ledger",
       "Role-based Access",

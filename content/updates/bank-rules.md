@@ -1,18 +1,20 @@
 ---
-title: 'Bank rules for automated transactions categorization'
+title: 'Bank rules for automatic transaction categorization'
+description: "Set up bank rules to categorize deposits and withdrawals in Bigcapital, then review suggested matches against transactions already in your books."
 date: '2024-07-09'
+updated: "2026-12-26"
 ---
 
-We are thrilled to announce the launch of new enhancements to the banking service, including the introduction of bank rules and the ability to categorize and match bank transactions manually. These improvements will significantly reduce the time it takes to close your books.
+Bank rules let you categorize recurring transactions as they arrive. For example, if your bank statement shows the same supplier name on every monthly withdrawal, you can create a rule that assigns those payments to the same expense account.
 
-Bank rules are set of predefined criteria that you set up for your bank account. You inform Bigcaptial how the pulled bank transactions being automatically categorized and assigned to the appropriate categories and accounts. This process saves you time, streamlines reconciliation, and ensures your financial records are accurate.
+Choose the bank account, specify the conditions a deposit or withdrawal must meet, then select the category and account to use when it matches. You can also categorize transactions manually.
 
-![Bank rules list](/images/updates/bank-rules/bank-rules.png "Bank rules list")
+![Bank rules for deposits and withdrawals, with the conditions and account assigned to each rule](/images/updates/bank-rules/bank-rules.png)
 
-### Bank transactions matching
+## Match bank transactions to existing entries
 
-Once you connect your bank and credit card accounts, Bigcapital automatically pulls the latest transactions. It suggests matching transactions that already being created in Bigcapital. All you have to do is approve the match if it's correct.
+When you connect a bank or credit card account, Bigcapital suggests matches between imported transactions and entries already in your books. Review the amount and the suggested entry before approving a match. This helps you avoid recording the same payment twice.
 
-![Bank transactions matching](/images/updates/bank-rules/bank-matching.png "Bank transactions matching")
+![Possible matches for a bank transaction, with an existing income entry selected](/images/updates/bank-rules/bank-matching.png)
 
-We will introduce more additional improvements to the banking service in the next major release.
+If several deposits belong to a single entry, you can also [match multiple bank transactions at once](/updates/multi-select-categorization).

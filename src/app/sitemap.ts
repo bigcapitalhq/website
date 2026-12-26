@@ -1,80 +1,33 @@
 import type { MetadataRoute } from "next";
+import { homeContent } from "@/constants/home";
 import { routes } from "@/constants/links";
 import { getPosts } from "@/lib/blog";
-import { siteConfig } from "@/lib/site";
+import { siteUrlFor } from "@/lib/site";
 import { getUpdates } from "@/lib/updates";
-
-/*
- * Only list routes that actually exist. Add new pages here once they ship so
- * crawlers never discover 404s through the sitemap.
- */
-const staticRoutes = [
-  {
-    path: routes.home,
-    changeFrequency: "weekly" as const,
-    priority: 1,
-  },
-  {
-    path: routes.pricing,
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  },
-  {
-    path: routes.terms,
-    changeFrequency: "yearly" as const,
-    priority: 0.3,
-  },
-  {
-    path: routes.privacy,
-    changeFrequency: "yearly" as const,
-    priority: 0.3,
-  },
-];
-
-function urlFor(path: string) {
-  return path === "/" ? siteConfig.url : `${siteConfig.url}${path}`;
-}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, updates] = await Promise.all([getPosts(), getUpdates()]);
 
-  const staticEntries = staticRoutes.map(
-    ({ path, changeFrequency, priority }) => ({
-      url: urlFor(path),
-      changeFrequency,
-      priority,
-    }),
-  );
-
-  const blogEntries: MetadataRoute.Sitemap = [
+  return [
     {
-      url: urlFor("/blog"),
-      lastModified: posts[0]?.publishedAt,
-      changeFrequency: "weekly",
-      priority: 0.8,
+      url: siteUrlFor(routes.home),
+      images: homeContent.showcase.slides.map(({ src }) => siteUrlFor(src)),
     },
+    { url: siteUrlFor(routes.pricing) },
+    { url: siteUrlFor(routes.about) },
+    { url: siteUrlFor(routes.terms) },
+    { url: siteUrlFor(routes.privacy) },
+    { url: siteUrlFor(routes.blog) },
     ...posts.map((post) => ({
-      url: urlFor(`/blog/${post.slug}`),
-      lastModified: post.publishedAt,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
+      url: siteUrlFor(`${routes.blog}/${post.slug}`),
+      lastModified: post.updated ?? post.date,
+      images: post.images.map(siteUrlFor),
     })),
-  ];
-
-  const updateEntries: MetadataRoute.Sitemap = [
-    {
-      url: urlFor("/updates"),
-      lastModified: updates[0]?.publishedAt,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
+    { url: siteUrlFor(routes.updates) },
     ...updates.map((update) => ({
-      url: urlFor(`/updates/${update.id}`),
-      lastModified: update.publishedAt,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
+      url: siteUrlFor(`${routes.updates}/${update.id}`),
+      lastModified: update.updated ?? update.date,
+      images: update.images.map(siteUrlFor),
     })),
   ];
-
-  return [...staticEntries, ...blogEntries, ...updateEntries];
 }

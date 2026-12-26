@@ -9,14 +9,14 @@ export const blogAuthor = {
 
 export const blogContent = {
   metadata: {
-    title: "Blog",
+    title: "Open-Source Accounting Blog",
     description:
-      "Product announcements, engineering notes, and practical guidance on open-source accounting from the Bigcapital team.",
+      "Explore open-source accounting with the Bigcapital team, from self-hosting and financial reporting to how Bigcapital compares with QuickBooks.",
   },
   index: {
-    title: "Blog",
+    title: "Bigcapital Blog",
     description:
-      "Product announcements, engineering notes, and practical guidance on open-source accounting.",
+      "Notes from our founder on building Bigcapital and choosing open-source accounting software.",
     countLabel: "Posts",
     allPostsLabel: "All posts",
     sortLabel: "Latest first",
@@ -44,20 +44,8 @@ export const blogContent = {
       secondary: selfHostedCta,
     },
   },
-  structuredData: {
-    name: "Bigcapital Blog",
-    description:
-      "Product announcements, engineering notes, and practical guidance on open-source accounting from the Bigcapital team.",
-    breadcrumbs: {
-      home: "Home",
-      blog: "Blog",
-    },
-  },
   og: {
     alt: "Bigcapital Blog",
     eyebrow: "BLOG",
-    fallbackTitle: "Bigcapital Blog",
-    fallbackDescription:
-      "Product announcements and engineering notes from the Bigcapital team.",
   },
 } as const;

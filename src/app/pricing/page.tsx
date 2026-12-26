@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { PricingIcon } from "@/components/pricing-icon";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { StructuredData } from "@/components/structured-data";
 import { routes } from "@/constants/links";
 import { pricingContent, type PricingPlan } from "@/constants/pricing";
 import { createPageMetadata } from "@/lib/metadata";
+import { pricingStructuredData } from "@/lib/structured-data";
 import { FeatureComparison } from "./feature-comparison";
 
 export const metadata: Metadata = createPageMetadata({
@@ -33,6 +35,7 @@ export default function PricingPage() {
       tabIndex={-1}
       className="group flex-1 container-px border-b border-white/10 py-12 focus:outline-none md:px-6 md:py-20 lg:px-8 lg:py-24"
     >
+      <StructuredData data={pricingStructuredData} />
       <div className="mb-10 flex flex-col items-start gap-7 sm:flex-row sm:items-end sm:justify-between sm:gap-4 lg:mb-16">
         <h1 className="text-[clamp(26px,8.3vw,40px)] leading-[1.05] font-medium tracking-[-0.06em] text-white/50 sm:text-[max(35px,5.2vw)] lg:text-[58px] lg:leading-[54px]">
           {pricingContent.title[0]}
@@ -190,6 +193,7 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
 function PricingFaq() {
   return (
     <section
+      id="faq"
       aria-labelledby="pricing-faq"
       className="mt-20 grid items-start gap-8 border-t border-white/10 pt-12 lg:mt-28 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:pt-16"
     >

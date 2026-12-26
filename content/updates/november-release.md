@@ -1,16 +1,16 @@
 ---
-title: 'Improved Estimate, Receipt and Payment Mail Receipts'
-date: '2024-12-9'
+title: 'Custom email receipts and transaction discounts'
+description: "Customize emails for estimates, receipts, credit notes, and payments in Bigcapital. Apply a discount to the entire transaction in one step."
+date: '2024-12-09'
+updated: "2026-12-26"
 ---
 
-[Last update](/updates/october-release), we've made tremendous improvements to invoice mail receipt, in this update we expanded these improvements to other services estimates, receipts, credit notes and payment received transactions.
+After adding [customizable invoice emails](/updates/october-release), we’ve extended the same editor to estimates, receipts, credit notes, and payments received. You can preview the message and check its attachments before sending it to a customer.
 
-![Send estimate mail](/images/updates/november/estimate-mail.png 'Send estimate mail')
+![Estimate email editor with a PDF attached and a preview of the message the customer will receive](/images/updates/november/estimate-mail.png)
 
-### Transaction-level discount
+## Apply a discount to the whole transaction
 
-We've also added support for transaction-level discounts, giving you more control over how discounts are applied. This new feature allows you to apply discounts to an entire transaction total rather than individual line items, simplifying the process and saving you time.
+Enter a single discount below the subtotal to reduce the total for the entire transaction. This saves you from editing each line when the same discount applies to every item.
 
-![Transaction-level discount](/images/updates/november/discount-one-transaction.png 'Transaction-level discount')
-
-Let us know how these updates are working for you or if there’s anything else you’d like to see. Stay tuned for more exciting features in the pipeline!
+![Invoice with a discount field below the subtotal for applying a discount to the whole transaction](/images/updates/november/discount-one-transaction.png)

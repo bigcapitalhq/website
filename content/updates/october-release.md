@@ -1,16 +1,16 @@
 ---
-title: 'Improved Invoice Mail Receipts'
+title: 'Customize invoice emails and payment pages'
+description: "Preview personalized invoice emails before sending them and add your logo and brand colors to the payment page your customers see in Bigcapital."
 date: '2024-11-10'
+updated: "2026-12-26"
 ---
 
-Excited to launch the October release for many customers waiting for, we’ve made significant improvements to our invoice email receipt, you can fully and easily customize your invoice receipt emails to match your brand to make strong impression for your customers.
+You can now personalize the email that accompanies a customer’s invoice. Use customer and payment details in the template, write a message, and preview the email before sending it.
 
-In addition to visual customization, we’ve added the ability to craft a unique, personalized message within each email with ability to preview the mail before sending it.
+![Invoice email template with customer and payment variables beside a preview of the personalized email](/images/updates/october/invoice-mail-receipt.png)
 
-![Invoice customization](/images/updates/october/invoice-mail-receipt.png 'Invoice customization')
+## Customize the payment page
 
-### Customize Payment Page
+When a customer opens an [invoice payment link](/updates/september-release), they can see your company branding. Add your logo and choose a primary color to preview how both the invoice and the payment page will look.
 
-You now have the ability to fully customize the branding of the invoice payment page. Simply add your company logo and choose your primary color, and you'll see a real-time preview of your branding updates applied to both the invoice and payment pages.
-
-![Payment customize](/images/updates/october/payment-customize.png 'Payment Customization')
+![Payment page preview showing the selected company logo and brand colors](/images/updates/october/payment-customize.png)
